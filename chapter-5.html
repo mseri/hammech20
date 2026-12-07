@@ -6,9 +6,6 @@
 <meta name="generator" content="LaTeX Lwarp package" />
 <meta name="description" content="Lecture notes for Hamiltonian Mechanics" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!--[if lt IE 9]>
-<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<![endif]-->
 <title>Hamiltonian Mechanics — Hamiltonian perturbation theory</title>
 <link rel="stylesheet" type="text/css" href="lwarp.css" />
 
@@ -35,8 +32,8 @@ MathJax = {
     },
     startup: {
          ready() {
-             //      These would be replaced by import commands if you wanted to make
-             //      a proper extension.
+             //       These would be replaced by import commands if you wanted to make
+             //       a proper extension.
              const Configuration = MathJax._.input.tex.Configuration.Configuration;
              const CommandMap = MathJax._.input.tex.SymbolMap.CommandMap;
              const Macro = MathJax._.input.tex.Symbol.Macro;
@@ -45,9 +42,9 @@ MathJax = {
              const expandable = MathJax._.util.Options.expandable;
 
 
-             //      Insert the replacement string into the TeX string, and check
-             //      that there haven't been too many maxro substitutions (prevents
-             //      infinite loops).
+             //       Insert the replacement string into the TeX string, and check
+             //       that there haven't been too many maxro substitutions (prevents
+             //       infinite loops).
              const useArgument = (parser, text) => {
                  parser.string = ParseUtil.addArgs(parser, text, parser.string.slice(parser.i));
                  parser.i = 0;
@@ -59,13 +56,14 @@ MathJax = {
              }
 
 
-             //      Create the command map for:
-             //          \ifstar, \ifnextchar, \ifblank, \ifstrequal, \seteqnumber
+             //       Create the command map for:
+             //          \ifstar, \ifnextchar, \ifblank, \ifstrequal, \gsub, \seteqnumber
              new CommandMap('Lwarp-macros', {
                  ifstar: 'IfstarFunction',
                  ifnextchar: 'IfnextcharFunction',
                  ifblank: 'IfblankFunction',
                  ifstrequal: 'IfstrequalFunction',
+                 gsubstitute: 'GsubstituteFunction',
                  seteqnumber: 'SeteqnumberFunction'
              }, {
                  //      This function implements an ifstar macro.
@@ -112,6 +110,16 @@ MathJax = {
                  },
 
 
+                 // This function implements a gsub macro.
+                 GsubstituteFunction(parser, name) {
+                     const gsubfirst = parser.GetArgument(name);
+                     const gsubsecond = parser.GetArgument(name);
+                     const gsubthird = parser.GetArgument(name);
+                     let gsubresult=gsubfirst.replace(gsubsecond, gsubthird);
+                     useArgument(parser, gsubresult);
+                 },
+
+
                  //      This function modifies the equation numbers.
                  SeteqnumberFunction(parser, name) {
                          //   Get the macro parameters
@@ -129,7 +137,7 @@ MathJax = {
              });
 
 
-             //      Create the Lwarp-macros package
+             //       Create the Lwarp-macros package
              Configuration.create('Lwarp-macros', {
                  handler: {macro: ['Lwarp-macros']}
              });
@@ -219,19 +227,19 @@ MathJax = {
 
 <script
          id="MathJax-script"
-         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
 ></script>
 
 </head>
 <body>
 
 
-<a id="hm-autopage-334"></a>
+<a id="hm-autopage-337"></a>
+<div class="pagegrid">
+
+
 <nav class="topnavigation"><a href="index.html" class="linkhome" >
 Home</a></nav>
-
-
-<div class="bodyandsidetoc">
 <div class="sidetoccontainer">
 
 
@@ -318,133 +326,133 @@ Home</a>
 
 
 <p>
-<a href="chapter-2.html#autosec-146" class="tocsection" >
+<a href="chapter-2.html#autosec-150" class="tocsection" >
 <span class="sectionnumber">2.5</span>&#x2003;D’Alembert principle and systems with constraints</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-161" class="tocchapter" >
+<a href="chapter-3.html#autosec-165" class="tocchapter" >
 <span class="sectionnumber">3</span>&#x2003;Hamiltonian mechanics</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-162" class="tocsection" >
+<a href="chapter-3.html#autosec-166" class="tocsection" >
 <span class="sectionnumber">3.1</span>&#x2003;The Legendre Transform in the euclidean plane</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-164" class="tocsection" >
+<a href="chapter-3.html#autosec-168" class="tocsection" >
 <span class="sectionnumber">3.2</span>&#x2003;Intermezzo: cotangent bundle and differential forms</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-165" class="tocsection" >
+<a href="chapter-3.html#autosec-169" class="tocsection" >
 <span class="sectionnumber">3.3</span>&#x2003;The Legendre Transform</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-186" class="tocsection" >
+<a href="chapter-3.html#autosec-190" class="tocsection" >
 <span class="sectionnumber">3.4</span>&#x2003;Poisson brackets and first integrals of motion</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-199" class="tocsection" >
+<a href="chapter-3.html#autosec-202" class="tocsection" >
 <span class="sectionnumber">3.5</span>&#x2003;Variational principles of hamiltonian mechanics</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-212" class="tocsection" >
+<a href="chapter-3.html#autosec-215" class="tocsection" >
 <span class="sectionnumber">3.6</span>&#x2003;Canonical transformations</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-234" class="tocsection" >
+<a href="chapter-3.html#autosec-237" class="tocsection" >
 <span class="sectionnumber">3.7</span>&#x2003;The symplectic structure on the cotangent bundle</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-269" class="tocchapter" >
+<a href="chapter-4.html#autosec-272" class="tocchapter" >
 <span class="sectionnumber">4</span>&#x2003;Integrable systems</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-270" class="tocsection" >
+<a href="chapter-4.html#autosec-273" class="tocsection" >
 <span class="sectionnumber">4.1</span>&#x2003;Lagrangian submanifolds</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-279" class="tocsection" >
+<a href="chapter-4.html#autosec-282" class="tocsection" >
 <span class="sectionnumber">4.2</span>&#x2003;Canonical transformations revisited</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-302" class="tocsection" >
+<a href="chapter-4.html#autosec-305" class="tocsection" >
 <span class="sectionnumber">4.3</span>&#x2003;Hamilton-Jacobi equations</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-316" class="tocsection" >
+<a href="chapter-4.html#autosec-319" class="tocsection" >
 <span class="sectionnumber">4.4</span>&#x2003;The Liouville-Arnold theorem</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-335" class="tocchapter" >
+<a href="chapter-5.html#autosec-338" class="tocchapter" >
 <span class="sectionnumber">5</span>&#x2003;Hamiltonian perturbation theory</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-336" class="tocsection" >
+<a href="chapter-5.html#autosec-339" class="tocsection" >
 <span class="sectionnumber">5.1</span>&#x2003;Small oscillations revisited</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-344" class="tocsection" >
+<a href="chapter-5.html#autosec-347" class="tocsection" >
 <span class="sectionnumber">5.2</span>&#x2003;Birkhoff normal forms</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-348" class="tocsection" >
+<a href="chapter-5.html#autosec-351" class="tocsection" >
 <span class="sectionnumber">5.3</span>&#x2003;A brief look at KAM theory</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-352" class="tocsection" >
+<a href="chapter-5.html#autosec-355" class="tocsection" >
 <span class="sectionnumber">5.4</span>&#x2003;Nekhoroshev theorem</a>
 </p>
 
 
 <p>
-<a href="chapter-6.html#autosec-355" class="tocchapter" >
+<a href="chapter-6.html#autosec-358" class="tocchapter" >
 <span class="sectionnumber">6</span>&#x2003;Conclusion</a>
 </p>
 
 
 <p>
-<a href="chapter-6.html#autosec-355" class="tocchapter" >
+<a href="chapter-6.html#autosec-359" class="tocchapter" >
 Bibliography</a>
 </p>
 
 
 <p>
-<a href="index.html#autosec-356" class="tocchapter" >
+<a href="chapter-6.html#autosec-360" class="tocchapter" >
 Index</a>
 </p>
 
@@ -464,9 +472,9 @@ Index</a>
 <h1>Hamiltonian Mechanics</h1>
 
 <!--MathJax customizations:-->
-
-
-<div class="hidden">
+<div data-nosnippet
+    style="display:none"
+>
 
 \(\newcommand{\footnotename}{footnote}\)
 
@@ -479,6 +487,8 @@ Index</a>
 \(\let \LWRorighspace \hspace \)
 
 \(\renewcommand {\hspace }{\ifstar \LWRorighspace \LWRorighspace }\)
+
+\(\newcommand {\TextOrMath }[2]{#2}\)
 
 \(\newcommand {\mathnormal }[1]{{#1}}\)
 
@@ -608,6 +618,56 @@ Index</a>
 
 \(\require {physics}\)
 
+\(\newcommand {\LWRphystrig }[2]{\ifblank {#1}{\textrm {#2}}{\textrm {#2}^{#1}}}\)
+
+\(\renewcommand {\sin }[1][]{\LWRphystrig {#1}{sin}}\)
+
+\(\renewcommand {\sinh }[1][]{\LWRphystrig {#1}{sinh}}\)
+
+\(\renewcommand {\arcsin }[1][]{\LWRphystrig {#1}{arcsin}}\)
+
+\(\renewcommand {\asin }[1][]{\LWRphystrig {#1}{asin}}\)
+
+\(\renewcommand {\cos }[1][]{\LWRphystrig {#1}{cos}}\)
+
+\(\renewcommand {\cosh }[1][]{\LWRphystrig {#1}{cosh}}\)
+
+\(\renewcommand {\arccos }[1][]{\LWRphystrig {#1}{arcos}}\)
+
+\(\renewcommand {\acos }[1][]{\LWRphystrig {#1}{acos}}\)
+
+\(\renewcommand {\tan }[1][]{\LWRphystrig {#1}{tan}}\)
+
+\(\renewcommand {\tanh }[1][]{\LWRphystrig {#1}{tanh}}\)
+
+\(\renewcommand {\arctan }[1][]{\LWRphystrig {#1}{arctan}}\)
+
+\(\renewcommand {\atan }[1][]{\LWRphystrig {#1}{atan}}\)
+
+\(\renewcommand {\csc }[1][]{\LWRphystrig {#1}{csc}}\)
+
+\(\renewcommand {\csch }[1][]{\LWRphystrig {#1}{csch}}\)
+
+\(\renewcommand {\arccsc }[1][]{\LWRphystrig {#1}{arccsc}}\)
+
+\(\renewcommand {\acsc }[1][]{\LWRphystrig {#1}{acsc}}\)
+
+\(\renewcommand {\sec }[1][]{\LWRphystrig {#1}{sec}}\)
+
+\(\renewcommand {\sech }[1][]{\LWRphystrig {#1}{sech}}\)
+
+\(\renewcommand {\arcsec }[1][]{\LWRphystrig {#1}{arcsec}}\)
+
+\(\renewcommand {\asec }[1][]{\LWRphystrig {#1}{asec}}\)
+
+\(\renewcommand {\cot }[1][]{\LWRphystrig {#1}{cot}}\)
+
+\(\renewcommand {\coth }[1][]{\LWRphystrig {#1}{coth}}\)
+
+\(\renewcommand {\arccot }[1][]{\LWRphystrig {#1}{arccot}}\)
+
+\(\renewcommand {\acot }[1][]{\LWRphystrig {#1}{acot}}\)
+
 \(\newcommand {\nicefrac }[3][]{\mathinner {{}^{#2}\!/\!_{#3}}}\)
 
 \(\newcommand {\unit }[2][]{#1 \mathinner {#2}}\)
@@ -638,24 +698,27 @@ Index</a>
 
 </div>
 
-<p>
-<!--................................-->
-<h3 id="autosec-335"><span class="sectionnumber">5&#x2003;</span>Hamiltonian perturbation theory</h3>
-<a id="hm-autopage-335"></a>
+<!--
+...... chapter Hamiltonian perturbation theory ......
+-->
+<h3 id="autosec-338"><span class="sectionnumber">5&#x2003;</span>Hamiltonian perturbation theory</h3>
+<a id="hm-autopage-338"></a>
 <a id="hm-autofile-5"></a>
 
 <p>
 In this chapter we will briefly review perturbation theory for hamiltonian systems. We will start revisiting the small oscillations approach, and then give a brief glimpse of the powerful tools available when perturbing integrable systems. For a nice
-and compact overview of perturbation theory you can refer to [<a href="index.html#??">Cel09</a>], also available from arXiv.
+and compact overview of perturbation theory you can refer to [<a href="chapter-6.html#LWR-ht-cite.0@Celletti_2009">Cel09</a>], also available from arXiv.
 </p>
 
 <p>
-For brevity, I decided to omit a discussion of parametric resonances and adiabatic invariants. For those, refer respectively to [<a href="index.html#??">Arn89</a>, Chapter 25] and [<a href="index.html#??">Kna18</a>, Chapter 5.4] and to [<a
-href="index.html#??">Kna18</a>, Chapter 15.1].
+For brevity, I decided to omit a discussion of parametric resonances and adiabatic invariants. For those, refer respectively to [<a href="chapter-6.html#LWR-ht-cite.0@book:arnold">Arn89</a>, Chapter 25] and [<a
+href="chapter-6.html#LWR-ht-cite.0@book:knauf">Kna18</a>, Chapter 5.4] and to [<a href="chapter-6.html#LWR-ht-cite.0@book:knauf">Kna18</a>, Chapter 15.1].
 </p>
-<!--................................-->
-<h4 id="autosec-336"><span class="sectionnumber">5.1&#x2003;</span>Small oscillations revisited</h4>
-<a id="hm-autopage-336"></a>
+<!--
+...... section Small oscillations revisited ......
+-->
+<h4 id="autosec-339"><span class="sectionnumber">5.1&#x2003;</span>Small oscillations revisited</h4>
+<a id="hm-autopage-339"></a>
 
 
 <p>
@@ -693,7 +756,7 @@ Without loss of generality, let’s assume \(H\) has an equilibrium at the origi
 <!--
 
 
-                                                            H(q, p) = H0 (q0 , p0 ) + H2 (q, p) + H3 (q, p) + · · ·                                                     (5.2)                                          --><a id="eq:hamidevl"></a><!--
+                                                            H(q, p) = H0 (q0 , p0 ) + H2 (q, p) + H3 (q, p) + · · ·                                                      (5.2)                                         --><a id="eq:hamidevl"></a><!--
 
 -->
 
@@ -719,15 +782,17 @@ The hamiltonian system <span class="textup">(<a href="chapter-3.html#eq:Hamsys">
 <!--
 
                                                                     
-                                                                    
-                                                                    
                                                                             ∂H2
                                                                      q̇i = ∂p
-                                                                               i
-                                                                                   ,    i = 1, . . . , n,                                                            (5.3)                                         --><a id="eq:lienarizedH"></a><!--
                                                                     
-                                                                            ∂H
-                                                                    ṗi = −     2
+                                                                    
+                                                                                                                                                                      (5.3)
+                                                                               i
+                                                                                  ,     i = 1, . . . , n,                                                                                                          --><a id="eq:lienarizedH"></a><!--
+                                                                             ∂H2
+                                                                    ṗi = −
+                                                                    
+                                                                    
                                                                               ∂qi
 
 -->
@@ -749,7 +814,7 @@ is the <em>linearization</em> of the hamiltonian system with hamiltonian \(H\) o
 <!--
 
 
-                                                                           ẋ = Bx,    x = (q, p),                                                                      (5.4)                                          --><a id="eq:hamsoivp"></a><!--
+                                                                           ẋ = Bx,    x = (q, p),                                                                       (5.4)                                         --><a id="eq:hamsoivp"></a><!--
 
 -->
 
@@ -773,11 +838,12 @@ The solution of the initial value problem <span class="textup">(<a href="chapter
 
 <!--
 
-                                                                                                                                                     X
                                                                                                                                                      ∞
-                                                                                                                                                       B k tk
-                                                                                                                      x(t) = eBt x0 ,    eBt =                   ,                                                                               (5.5)
-                                                                                                                                                           k!
+                                                                                                                                                           B k tk
+                                                                                                                                                                                                                                                 (5.5)
+                                                                                                                                                     X
+                                                                                                                      x(t) = eBt x0 ,    eBt =                    ,
+                                                                                                                                                            k!
                                                                                                                                                      k=0
 
 
@@ -824,8 +890,10 @@ Then, it follows by <span class="textup">(<a href="chapter-3.html#eq:hamsysJ">3.
 
 <!--
 
+
+                                                                                                                                                       Idn
                                                                                                                                                           
-                                                                                                                                               0       Idn
+                                                                                                                                               0
                                                                                                                        B = JA,      J=                       .                                                                                   (5.7)
                                                                                                                                              − Idn      0
 
@@ -840,14 +908,14 @@ B = J A, \quad J = \begin{pmatrix} 0 &amp; \Id _n \\-\Id _n&amp;0 \end {pmatrix}
 </p>
 <div class="amsthmbodyplain">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-337"></a>
-<span class="amsthmnameplain">Lemma</span><span class="amsthmnumberplain"> <span class="textup">5.1</span></span>.     <a id="eq:lemmaCP"></a> Let \(A\) be a symmetric matrix and \(J\) be the symplectic matrix. The
+<span class="listmarker"><a id="hm-autopage-340"></a>
+<span class="amsthmnameplain">Lemma</span><span class="amsthmnumberplain"> <span class="textup">5.1</span></span>. </span> <a id="eq:lemmaCP"></a> Let \(A\) be a symmetric matrix and \(J\) be the symplectic matrix. The
 characteristic polynomial of the matrix \(B=JA\) has the form
 </p>
 
@@ -857,7 +925,7 @@ characteristic polynomial of the matrix \(B=JA\) has the form
 
 
 
-                                                                                           det(B − λI) = det(A − λJ) = Pn (λ2 )                                                                                          (5.8)
+                                                                                              det(B − λI) = det(A − λJ) = Pn (λ2 )                                                                                           (5.8)
 
 -->
 
@@ -882,15 +950,15 @@ where \(P_n\) is a polynomial of degree \(n\).
 </div>
 <div class="amsthmproof">
 
-<a id="hm-autopage-338"></a>
+<a id="hm-autopage-341"></a>
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<span class="amsthmproofname">Proof.</span> We use \(J^2 = \Id \) and \(\det J= 1\) to write
+<span class="listmarker"> <span class="amsthmproofname">Proof.</span></span> We use \(J^2 = \Id \) and \(\det J= 1\) to write
 </p>
 
 <span class="hidden"> \(\seteqnumber{0}{5.}{8}\)</span>
@@ -898,8 +966,10 @@ where \(P_n\) is a polynomial of degree \(n\).
 <!--
 
 
-                                                                                                                     
+
                                                                                           det(B − λI) = det JA − λJ 2 = det(J) det(A − λJ) = det(A − λJ).                                                                                         (5.9)
+                                                                                                                     
+
 
 -->
 
@@ -952,14 +1022,14 @@ In the <em>generic</em> case of \(n\) distinct roots of the polynomial \(P_n\), 
 </p>
 <div class="amsthmbodyplain">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-339"></a>
-<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.2</span></span>.           Let \(H_2(x) = \frac 12\langle Ax,x\rangle \) be a generic quadratic hamiltonian. The the solution
+<span class="listmarker"><a id="hm-autopage-342"></a>
+<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.2</span></span>. </span> Let \(H_2(x) = \frac 12\langle Ax,x\rangle \) be a generic quadratic hamiltonian. The the solution
 \((q(t), p(t)) = (0,0)\) of the linear system <span class="textup">(<a href="chapter-5.html#eq:lienarizedH">5.3</a>)</span> is stable if and only if all the roots of the polynomial \(P_n(z)\) from the Lemma&nbsp;<a
 href="chapter-5.html#eq:lemmaCP">5.1</a> are real and negative.
 </p>
@@ -975,25 +1045,25 @@ More precisely, one can prove the following.
 </p>
 <div class="amsthmbodyplain">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-340"></a>
-<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.3</span></span>.                                        Let \(H(x) = \frac 12\langle Ax,x \rangle \) be a quadratic hamiltonian in \(\mathbb {R}^{2n}\) such
-that the characteristic polynomial has the form
+<span class="listmarker"><a id="hm-autopage-343"></a>
+<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.3</span></span>. </span> Let \(H(x) = \frac 12\langle Ax,x \rangle \) be a quadratic hamiltonian in \(\mathbb {R}^{2n}\)
+such that the characteristic polynomial has the form
 </p>
 
 <span class="hidden"> \(\seteqnumber{0}{5.}{10}\)</span>
 
 <!--
 
-
-                                                                                                                        Y
                                                                                                                         n
-                                                                                                      det(A − λJ) =           (λ + ωi2 ),       ω1 , . . . , ωn ∈ R+ , ωi 6= ωj .                                                                             (5.11)
+                                                                                                      det(A − λJ) =                                                                                                    (5.11)
+                                                                                                                        Y
+                                                                                                                            (λ + ωi2 ),       ω1 , . . . , ωn ∈ R+ , ωi 6= ωj .
                                                                                                                         i=1
 
 
@@ -1017,10 +1087,10 @@ Then, there exists a linear canonical transformation
 
 <!--
 
-                                                                                                                   !            !               !
-                                                                                                               q              qe            q
-                                                                                                                       7→           =Q              ,   QJQT = J,                                                                                             (5.12)
-                                                                                                               p              pe            p
+                                                                                                                   !            !             !
+                                                                                                               q              qe          q
+                                                                                                                       7→           =Q            ,   QJQT = J,                                                        (5.12)
+                                                                                                               p              pe          p
 
 -->
 
@@ -1042,11 +1112,10 @@ which reduces the hamiltonian to the following <em>normal form</em>:
 
 <!--
 
-
-                                                                            1X
                                                                                n
+                                                                            1X
                                                                        H=             p2i + qei2 ).
-                                                                                  ωi (e                                                                                                  (5.13)                                      --><a id="eq:HamNF"></a><!--
+                                                                                  ωi (e                                                                                           (5.13)        --><a id="eq:HamNF"></a><!--
                                                                             2 i=1
 
 -->
@@ -1073,25 +1142,24 @@ which reduces the hamiltonian to the following <em>normal form</em>:
 </div>
 <div class="amsthmbodydefinition">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-341"></a>
-<span class="amsthmnamedefinition">Example</span><span class="amsthmnumberdefinition"> <span class="textup">5.1</span></span>.                                                   If we consider the lagrangian
+<span class="listmarker"><a id="hm-autopage-344"></a>
+<span class="amsthmnamedefinition">Example</span><span class="amsthmnumberdefinition"> <span class="textup">5.1</span></span>. </span> If we consider the lagrangian
 </p>
 
 <span class="hidden"> \(\seteqnumber{0}{5.}{13}\)</span>
 
 <!--
 
-
-                                                                                                                                        1 X
-                                                                                                                                            n
-                                                                                                                         L(x, ẋ) =             gij ẋi ẋj − U (x)                                                                           (5.14)
-                                                                                                                                        2 i,j=1
+                                                                                                                                          n
+                                                                                                                                      1 X
+                                                                                                                         L(x, ẋ) =           gij ẋi ẋj − U (x)                                                    (5.14)
+                                                                                                                                      2 i,j=1
 
 -->
 
@@ -1113,11 +1181,10 @@ as in Section&nbsp;<a href="chapter-2.html#sec:soc">2.3</a>, then we have alread
 
 <!--
 
-
-                                                                                                                                           1X 2
-                                                                                                                                                n
-                                                                                                                          L0 (y, ẏ) =           (ẏi − λi yi2 ).                                                                             (5.15)
-                                                                                                                                           2 i=1
+                                                                                                                                              n
+                                                                                                                                         1X 2
+                                                                                                                          L0 (y, ẏ) =         (ẏi − λi yi2 ).                                                      (5.15)
+                                                                                                                                         2 i=1
 
 -->
 
@@ -1139,10 +1206,9 @@ If all the eigenvalues are positive, \(\lambda _i = \omega _i^2\), \(\omega _i &
 
 <!--
 
-
-                                                                                                                      1X 2
                                                                                                                            n
-                                                                                                                 H=         (pi + ωi2 qi2 ),         (qi , pi ) = (yi , ẏi ).                                                                (5.16)
+                                                                                                                      1X 2
+                                                                                                                 H=        (pi + ωi2 qi2 ),        (qi , pi ) = (yi , ẏi ).                                         (5.16)
                                                                                                                       2 n=1
 
 -->
@@ -1166,9 +1232,9 @@ Then, the canonical transformation
 <!--
 
 
-                                                                                                                         √                     1
-                                                                                                                 pi 7→       ωi p i ,   qi 7→ √ q i ,     i = 1, . . . , n                                                                    (5.17)
-                                                                                                                                               ωi
+                                                                                                                         √                   1
+                                                                                                                 pi 7→    ωi pi ,     qi 7→ √ q i ,     i = 1, . . . , n                                             (5.17)
+                                                                                                                                             ωi
 
 -->
 
@@ -1200,10 +1266,11 @@ Solutions of the hamiltonian system with hamiltonian <span class="textup">(<a hr
 
 <!--
 
+
+                                                                qi = ρi sin ωi t + φ0i
                                                             (                            
-                                                                qi = ρi sin ωi t + ϕ0i
-                                                                                         ,   i = 1, . . . , n                                                                                (5.18)             --><a id="eq:easycomplint"></a><!--
-                                                                pi = ρi cos ωi t + ϕ0i
+                                                                                         ,   i = 1, . . . , n                                                                 (5.18)   --><a id="eq:easycomplint"></a><!--
+                                                                pi = ρi cos ωi t + φ0i
 
 -->
 
@@ -1220,14 +1287,14 @@ where \(\rho _i\geq 0\) and \(\phi _i^0\) are constants of integration.
 </p>
 <div class="amsthmbodydefinition">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-342"></a>
-<span class="amsthmnamedefinition">Remark</span><span class="amsthmnumberdefinition"> <span class="textup">5.1</span></span>.                                  The hamiltonian systems with hamiltonian <span class="textup">(<a
+<span class="listmarker"><a id="hm-autopage-345"></a>
+<span class="amsthmnamedefinition">Remark</span><span class="amsthmnumberdefinition"> <span class="textup">5.1</span></span>. </span> The hamiltonian systems with hamiltonian <span class="textup">(<a
 href="chapter-5.html#eq:HamNF">5.13</a>)</span> is completely integrable. With the notation of <span class="textup">(<a href="chapter-5.html#eq:easycomplint">5.18</a>)</span>, the invariant tori \(\mathbb {T}^n\) are defined by the
 equations
 </p>
@@ -1238,7 +1305,7 @@ equations
 
 
 
-                                                                                                           p2k + qk2 = ρ2k ,      k = 1, . . . , n,                                                                                (5.19)
+                                                                                                         p2k + qk2 = ρ2k ,      k = 1, . . . , n,                                                                                (5.19)
 
 -->
 
@@ -1261,9 +1328,9 @@ the canonical actions then are
 <!--
 
 
-                                                                                                                     ρ2k
-                                                                                                              Ik =       ,     k = 1, . . . , n,                                                                                   (5.20)
-                                                                                                                     2
+                                                                                                                  ρ2k
+                                                                                                           Ik =       ,      k = 1, . . . , n,                                                                                   (5.20)
+                                                                                                                  2
 
 -->
 
@@ -1286,8 +1353,8 @@ and the angular coordinates are introduced as
 <!--
 
 
-                                                                                                  √                          √
-                                                                                           qk =       2Ik sin ϕk ,   pk =        2Ik cos ϕk ,      k = 1, . . . , n,                                                               (5.21)
+                                                                                                  √                       √
+                                                                                           qk =    2Ik sin φk ,   pk =     2Ik cos φk ,          k = 1, . . . , n,                                                               (5.21)
 
 -->
 
@@ -1313,11 +1380,11 @@ Then, the hamiltonian \(H_2\) is the linear function of the actions
 
 <!--
 
-
-                                                                                                                             X
-                                                                                                                             n
-                                                                                                                     H2 =          ω k Ik                                                                                          (5.22)
-                                                                                                                             k=1
+                                                                                                                          n
+                                                                                                                                                                                                                                 (5.22)
+                                                                                                                          X
+                                                                                                                  H2 =           ωk Ik
+                                                                                                                          k=1
 
 
 -->
@@ -1344,15 +1411,15 @@ H_2 = \sum _{k=1}^n \omega _k I_k
 </div>
 <div class="amsthmbodydefinition">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-343"></a>
-<span class="amsthmnamedefinition">Exercise</span><span class="amsthmnumberdefinition"> <span class="textup">5.1</span></span><span class="amsthmnotedefinition"> (The linear triatomic molecule)</span>.                              Use the hamiltonian
-approach to small oscillations to compute the normal modes of the linear triatomic molecule from Section&nbsp;<a href="chapter-2.html#sec:triatomic">2.3.3</a>.
+<span class="listmarker"><a id="hm-autopage-346"></a>
+<span class="amsthmnamedefinition">Exercise</span><span class="amsthmnumberdefinition"> <span class="textup">5.1</span></span><span class="amsthmnotedefinition"> (The linear triatomic molecule)</span>. </span> Use the
+hamiltonian approach to small oscillations to compute the normal modes of the linear triatomic molecule from Section&nbsp;<a href="chapter-2.html#sec:triatomic">2.3.3</a>.
 </p>
 
 </li>
@@ -1362,16 +1429,19 @@ approach to small oscillations to compute the normal modes of the linear triatom
 </div>
 
 <p>
-There is a beautiful duality between normal modes and creation and annihilation operators in quantum mechanics. For further information, refer to [<a href="index.html#??">Low12</a>, Chapter 2.10].
+There is a beautiful duality between normal modes and creation and annihilation operators in quantum mechanics. For further information, refer to [<a href="chapter-6.html#LWR-ht-cite.0@book:lowenstein">Low12</a>, Chapter 2.10].
 </p>
 
 <p>
 In the first edition of these notes, I was going to conclude this section showing the stability of the Lagrange points for the restricted three body problem. This has been removed due to time constraints, but you can see it developed, with a similar
-approach, for the points \(L_4\) and \(L_5\) in [<a href="index.html#??">Low12</a>, Chapter 2.10] and slightly differently but without sparing details in [<a href="index.html#??">AKN06</a>; <a href="index.html#??">Arn10</a>].
+approach, for the points \(L_4\) and \(L_5\) in [<a href="chapter-6.html#LWR-ht-cite.0@book:lowenstein">Low12</a>, Chapter 2.10] and slightly differently but without sparing details in [<a
+href="chapter-6.html#LWR-ht-cite.0@book:arnoldcelestial">AKN06</a>; <a href="chapter-6.html#LWR-ht-cite.0@book:celletti">Arn10</a>].
 </p>
-<!--................................-->
-<h4 id="autosec-344"><span class="sectionnumber">5.2&#x2003;</span>Birkhoff normal forms</h4>
-<a id="hm-autopage-344"></a>
+<!--
+...... section Birkhoff normal forms ......
+-->
+<h4 id="autosec-347"><span class="sectionnumber">5.2&#x2003;</span>Birkhoff normal forms</h4>
+<a id="hm-autopage-347"></a>
 
 
 <p>
@@ -1409,7 +1479,7 @@ The rescaling
 <!--
 
 
-                                                                                                                (q, p) 7→ (ϵq, ϵp),   H 7→ ϵ−2 H,                                                                                                    (5.24)
+                                                                                                                (q, p) 7→ (q, p),   H 7→ −2 H,                                                                                                    (5.24)
 
 -->
 
@@ -1430,7 +1500,7 @@ where \(\epsilon &gt; 0\) is a small parameter, transforms the hamiltonian into
 <!--
 
 
-                                                                                                                H = H2 + ϵH3 + ϵ2 H4 + · · · .                                                                                                       (5.25)
+                                                                                                                H = H2 + H3 + 2 H4 + · · · .                                                                                                       (5.25)
 
 -->
 
@@ -1443,8 +1513,9 @@ H = H_2 + \epsilon H_3 + \epsilon ^2 H_4 + \cdots .
 </p>
 
 <p>
-The behavior of the solutions of the perturbed hamiltonian system can then be studied using a family of canonical transformations suggested by Birkhoff. For a more detailed account, please refer to [<a href="index.html#??">Arn10</a>, Chapter
-6.5], [<a href="index.html#??">AKN06</a>, Chapter 8.3] and [<a href="index.html#??">Kna18</a>, Chapters 15.2 and 15.3].
+The behavior of the solutions of the perturbed hamiltonian system can then be studied using a family of canonical transformations suggested by Birkhoff. For a more detailed account, please refer to [<a
+href="chapter-6.html#LWR-ht-cite.0@book:celletti">Arn10</a>, Chapter 6.5], [<a href="chapter-6.html#LWR-ht-cite.0@book:arnoldcelestial">AKN06</a>, Chapter 8.3] and [<a
+href="chapter-6.html#LWR-ht-cite.0@book:knauf">Kna18</a>, Chapters 15.2 and 15.3].
 </p>
 
 <p>
@@ -1455,10 +1526,12 @@ We look for a canonical transformation
 
 <!--
 
+
+                                                                                                                                                                                                                                                     (5.26)
                                                                                                                                               X i
                                                                                                            x = (q, p) 7→ x
                                                                                                                          e = (e
-                                                                                                                              q , pe) = x +    ϵ ∆i x,                                                                                               (5.26)
+                                                                                                                              q , pe) = x +     ∆i x,
                                                                                                                                               i>0
 
 
@@ -1480,8 +1553,10 @@ expressed as a formal series in \(\epsilon \) which cancels the first cubic term
 
 <!--
 
+
+                                                                                                                   x 7→ x +  x, F + O(2 )                                                                                                          (5.27)
                                                                                                                              
-                                                                                                                   x 7→ x + ϵ x, F + O(ϵ2 )                                                                                                          (5.27)
+
 
 -->
 
@@ -1501,8 +1576,10 @@ for some hamiltonian \(F\), we can compute the shift due to \(F\) in the transfo
 
 <!--
 
+
+                                                                                                H 7→ H −  H, F + O(2 ) = H2 +  H3 − H2 , F + O(2 ).                                                                                              (5.28)
                                                                                                                                             
-                                                                                                H 7→ H − ϵ H, F + O(ϵ2 ) = H2 + ϵ H3 − H2 , F + O(ϵ2 ).                                                                                              (5.28)
+
 
 -->
 
@@ -1522,8 +1599,10 @@ We are left to find a <em>cubic</em> hamiltonian \(F\) that solves
 
 <!--
 
+
+                                                                                                                                                                  (5.29)                                         --><a id="eq:linearmapH_2"></a><!--
                                                                           
-                                                                              H2 , F   = H3 .                                                                     (5.29)                                         --><a id="eq:linearmapH_2"></a><!--
+                                                                              H2 , F   = H3 .
 
 -->
 
@@ -1546,14 +1625,14 @@ pseudodifferential calculus, it provides an incredibly powerful tool.
 </p>
 <div class="amsthmbodydefinition">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-345"></a>
-<span class="amsthmnamedefinition">Example</span><span class="amsthmnumberdefinition"> <span class="textup">5.2</span></span>.                            Consider the following hamiltonian for a system with one degree of freedom
+<span class="listmarker"><a id="hm-autopage-348"></a>
+<span class="amsthmnamedefinition">Example</span><span class="amsthmnumberdefinition"> <span class="textup">5.2</span></span>. </span> Consider the following hamiltonian for a system with one degree of freedom
 </p>
 
 <span class="hidden"> \(\seteqnumber{0}{5.}{29}\)</span>
@@ -1562,7 +1641,7 @@ pseudodifferential calculus, it provides an incredibly powerful tool.
 
 
                                                                                                    ω 2
-                                                                                            H=       (p + q 2 ) + ϵ(C1 p3 + C2 p2 q + C3 pq 2 + C4 q 3 ) + O(ϵ2 ),                                                                      (5.30)
+                                                                                            H=       (p + q 2 ) + (C1 p3 + C2 p2 q + C3 pq 2 + C4 q 3 ) + O(2 ),                                                                      (5.30)
                                                                                                    2
 
 -->
@@ -1612,7 +1691,7 @@ and applying the infinitesimal canonical transformation discussed above, our ham
 
 
                                                                                                                    ω 2
-                                                                                                              H=     (p + q 2 ) + ϵ2 H4 + O(ϵ3 ).                                                                                       (5.32)
+                                                                                                              H=     (p + q 2 ) + 2 H4 + O(3 ).                                                                                       (5.32)
                                                                                                                    2
 
 -->
@@ -1636,8 +1715,10 @@ We can now look for a fourth oder polynomial \(G\) such that the canonical trans
 <!--
 
 
+
+                                                                                                                x 7→ x + 2 x, G + O(3 )                                                                                               (5.33)
                                                                                                                            
-                                                                                                                x 7→ x + ϵ2 x, G + O(ϵ3 )                                                                                               (5.33)
+
 
 -->
 
@@ -1668,14 +1749,14 @@ For systems with one degree of freedom, we can summarize the situation as follow
 </p>
 <div class="amsthmbodydefinition">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-346"></a>
-<span class="amsthmnamedefinition">Exercise</span><span class="amsthmnumberdefinition"> <span class="textup">5.2</span></span>.                                 Let \(H\) be an hamiltonian of the form
+<span class="listmarker"><a id="hm-autopage-349"></a>
+<span class="amsthmnamedefinition">Exercise</span><span class="amsthmnumberdefinition"> <span class="textup">5.2</span></span>. </span> Let \(H\) be an hamiltonian of the form
 </p>
 
 <span class="hidden"> \(\seteqnumber{0}{5.}{33}\)</span>
@@ -1683,8 +1764,10 @@ For systems with one degree of freedom, we can summarize the situation as follow
 <!--
 
 
-                                                                                                                           ω 2            X k−2
-                                                                                                            H(p, q; ϵ) =     (p + q 2 ) +  ϵ    Hk (q, p),                                                                              (5.34)
+                                                                                                                           ω 2
+                                                                                                                                                                                                                                        (5.34)
+                                                                                                                                          X k−2
+                                                                                                            H(p, q; ) =     (p + q 2 ) +      Hk (q, p),
                                                                                                                            2
                                                                                                                                           k≥3
 
@@ -1710,8 +1793,10 @@ where \(H_k(q,p)\) is a polynomial in \((q,p)\) homogeneous of degree \(k\), \(k
 <!--
 
 
+
+                                                                                                                                                                                                                                        (5.35)
                                                                                                                                     X k−3
-                                                                                                                    F (q, p; ϵ) =    ϵ    Fk (q, p),                                                                                    (5.35)
+                                                                                                                    F (q, p; ) =        Fk (q, p),
                                                                                                                                     k≥3
 
 
@@ -1736,9 +1821,11 @@ where \(F_k(q,p)\) is a polynomial in \((q,p)\) homogeneous of degree \(k\), \(k
 <!--
 
 
-                                                                       ϵ2             ϵ3 
+                                                                        2             3 
+                                                                                                                                                                               (5.36)                            --><a id="eq:ictbnf"></a><!--
+                                                                
                                                   x 7→ x
-                                                       e = x + ϵ x, F +       x, F , F +        x, F , F , F + · · ·                                                                (5.36)                       --><a id="eq:ictbnf"></a><!--
+                                                       e = x +  x, F +       x, F , F +        x, F , F , F + · · ·
                                                                         2!               3!
 
 -->
@@ -1763,9 +1850,11 @@ transforms the hamiltonian \(H\) into
 <!--
 
 
-                                                                                         ω    X 2k−2
-                                                            p2 + qe2 ; ϵ),
-                                                      H = h(e                h(z; ϵ) =     z+  ϵ     Ck (ϵ)z k ,                                                              (5.37)                       --><a id="eq:bnormalform"></a><!--
+                                                                                         ω
+                                                                                                                                                                          (5.37)                           --><a id="eq:bnormalform"></a><!--
+                                                                                              X 2k−2
+                                                            p2 + qe2 ; ),
+                                                      H = h(e                h(z; ) =     z+       Ck ()z k ,
                                                                                          2
                                                                                               k≥2
 
@@ -1783,7 +1872,7 @@ transforms the hamiltonian \(H\) into
 </p>
 
 <p>
-where \((\widetilde q, \widetilde p) = \widetilde x\) and the coeﬀicients \(C_k(\epsilon )\) are defined by formal series in \(\epsilon \).
+where \((\widetilde q, \widetilde p) = \widetilde x\) and the coefficients \(C_k(\epsilon )\) are defined by formal series in \(\epsilon \).
 </p>
 
 </li>
@@ -1805,7 +1894,7 @@ The trajectories of the perturbed system are then the deformed circles
 <!--
 
 
-                                                                                                                             p2 + qe2 ; ϵ) = E,
+                                                                                                                             p2 + qe2 ; ) = E,
                                                                                                                            h(e                                                                                                          (5.38)
 
 -->
@@ -1827,9 +1916,9 @@ over which the particle moves uniformly as
 <!--
 
                                                                                                                                              ∂
-                                                                                                           e (E; ϵ)t + ϕ0 ,
-                                                                                                    ϕ(t) = ω                  e (E; ϵ) = 2
-                                                                                                                              ω                 h(z; ϵ),   h(z; ϵ) = E.                                                                 (5.39)
+                                                                                                    φ(t) = ω
+                                                                                                           e (E; )t + φ0 ,   ω
+                                                                                                                              e (E; ) = 2      h(z; ),   h(z; ) = E.                                                                 (5.39)
                                                                                                                                              ∂z
 -->
 
@@ -1847,24 +1936,25 @@ Remark&nbsp;<a href="chapter-4.html#rmk:nonresonant">4.8</a>.
 </p>
 <div class="amsthmbodyplain">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-347"></a>
-<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.4</span></span><span class="amsthmnoteplain"> (Birkhoff)</span>.                         Let \(H\) be an hamiltonian of the form
+<span class="listmarker"><a id="hm-autopage-350"></a>
+<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.4</span></span><span class="amsthmnoteplain"> (Birkhoff)</span>. </span> Let \(H\) be an hamiltonian of the form
 </p>
 
 <span class="hidden"> \(\seteqnumber{0}{5.}{39}\)</span>
 
 <!--
 
-
-                                                                                                                      1X                      X k−2
                                                                                                                             n
-                                                                                                    H(p, q; ϵ) =            ωi (p2i + qi2 ) +  ϵ    Hk (q, p),                                                                                    (5.40)
+                                                                                                                      1X
+                                                                                                                                                                                                                                                  (5.40)
+                                                                                                                                              X k−2
+                                                                                                    H(p, q; ) =            ωi (p2i + qi2 ) +      Hk (q, p),
                                                                                                                       2 i=1
                                                                                                                                                  k≥3
 
@@ -1893,10 +1983,12 @@ href="chapter-5.html#eq:ictbnf">5.36</a>)</span> which transforms the hamiltonia
 
 
 
-                                                                                                                 H = h(z1 , . . . , zn ; ϵ),                                                                                                      (5.41)
-                                                                                                                           1 X
-                                                                                                                             n            X 2k−2
-                                                                                                h(z1 , . . . , zn ; ϵ) =         ω i zi +  ϵ     hk (z1 , . . . , zn ; ϵ),                                                                        (5.42)
+                                                                                                                 H = h(z1 , . . . , zn ; ),                                                                                                      (5.41)
+                                                                                                                             n
+                                                                                                                           1
+                                                                                                                                                                                                                                                  (5.42)
+                                                                                                                             X            X 2k−2
+                                                                                                h(z1 , . . . , zn ; ) =         ω i zi +       hk (z1 , . . . , zn ; ),
                                                                                                                            2 i=1
                                                                                                                                           k≥2
 
@@ -1935,12 +2027,14 @@ href="chapter-5.html#eq:ictbnf">5.36</a>)</span> for \(n&gt;1\) is a rather deli
 </p>
 
 <p>
-For further details, please refer to [<a href="index.html#??">Bro09</a>], [<a href="index.html#??">Arn10</a>, Chapter 6.5], [<a href="index.html#??">AKN06</a>, Chapter 8.3] or [<a href="index.html#??">Kna18</a>, Chapters 15.2 and
-15.3], as suggested also at the beginning of this section.
+For further details, please refer to [<a href="chapter-6.html#LWR-ht-cite.0@Broer_2009">Bro09</a>], [<a href="chapter-6.html#LWR-ht-cite.0@book:celletti">Arn10</a>, Chapter 6.5], [<a
+href="chapter-6.html#LWR-ht-cite.0@book:arnoldcelestial">AKN06</a>, Chapter 8.3] or [<a href="chapter-6.html#LWR-ht-cite.0@book:knauf">Kna18</a>, Chapters 15.2 and 15.3], as suggested also at the beginning of this section.
 </p>
-<!--................................-->
-<h4 id="autosec-348"><span class="sectionnumber">5.3&#x2003;</span>A brief look at KAM theory</h4>
-<a id="hm-autopage-348"></a>
+<!--
+...... section A brief look at KAM theory ......
+-->
+<h4 id="autosec-351"><span class="sectionnumber">5.3&#x2003;</span>A brief look at KAM theory</h4>
+<a id="hm-autopage-351"></a>
 
 
 <p>
@@ -1981,7 +2075,7 @@ identify a Liouville torus with its standard angular coordinates \(\phi _1, \ldo
 <!--
 
 
-                                                                                                                              Tn = {(ϕ1 , . . . , ϕn ) ∈ Rn | ϕk ∼ ϕk + 2π} .                                                                      (5.45)
+                                                                                                                              Tn = {(φ1 , . . . , φn ) ∈ Rn | φk ∼ φk + 2π} .                                                                      (5.45)
 
 -->
 
@@ -2023,7 +2117,7 @@ and the corresponding equations of motion
 <!--
 
                                                                                                                                          ∂H(I)
-                                                                                                                                 ϕ̇j =         ,      I˙j = 0,       j = 1, . . . , n,                                                             (5.47)
+                                                                                                                                 φ̇j =         ,      I˙j = 0,       j = 1, . . . , n,                                                             (5.47)
                                                                                                                                           ∂Ij
 
 -->
@@ -2045,7 +2139,7 @@ are immediately solved as linear motions on the torus:
 <!--
 
                                                                                                                                                                                ∂H(I)
-                                                                                                                                ϕj (t) = ωj (I)t + ϕ0j ,       ωj (I) =              ,                                                             (5.48)
+                                                                                                                                φj (t) = ωj (I)t + φ0j ,       ωj (I) =              ,                                                             (5.48)
                                                                                                                                                                                 ∂Ij
 
 -->
@@ -2080,7 +2174,7 @@ We now focus on systems that are <em>almost</em> integrable, in the sense that t
 <!--
 
 
-                                                                                                                                         Hϵ = H0 (I) + ϵHpert (I, ϕ),                                                                              (5.49)
+                                                                                                                                         H = H0 (I) + Hpert (I, φ),                                                                              (5.49)
 
 -->
 
@@ -2102,7 +2196,7 @@ defined on
 <!--
 
 
-                                                                                                                                         (I, ϕ) ∈ I × Tn ⊆ Rn × Tn .                                                                               (5.50)
+                                                                                                                                         (I, φ) ∈ I × Tn ⊆ Rn × Tn .                                                                               (5.50)
 
 -->
 
@@ -2153,8 +2247,8 @@ motion behave chaotically on generically perturbed energy surfaces.
 </p>
 
 <p>
-The turning point in this story was made by Kolmogorov in 1954. According to him, <em>most of the invariant tori survives</em> any suﬀiciently small perturbation of the hamiltonian and the surviving tori can be characterized rather explicitly in
-terms of a diophantine condition on the frequencies. Shortly afterwards, Arnold and Moser proved this intuition in the case of analytical and then suﬀiciently smooth hamiltonians, leading to the modern name of <em>KAM theorem</em> (from
+The turning point in this story was made by Kolmogorov in 1954. According to him, <em>most of the invariant tori survives</em> any sufficiently small perturbation of the hamiltonian and the surviving tori can be characterized rather explicitly in
+terms of a diophantine condition on the frequencies. Shortly afterwards, Arnold and Moser proved this intuition in the case of analytical and then sufficiently smooth hamiltonians, leading to the modern name of <em>KAM theorem</em> (from
 Kolmogorov, Arnold and Moser).
 </p>
 
@@ -2182,10 +2276,11 @@ Let \(\alpha &gt;0\), \(\tau &gt;0\) be two fixed positive numbers, we say that 
 
 <!--
 
-                                                          X
                                                           n
                                                                             α
-                                                                ki ω i ≥                  ∀k = (k1 , . . . , kn ) ∈ Zn ,                                                                           (5.52)                 --><a id="eq:diophat"></a><!--
+                                                                                                                                                                                                (5.52)               --><a id="eq:diophat"></a><!--
+                                                          X
+                                                                ki ωi ≥                   ∀k = (k1 , . . . , kn ) ∈ Zn ,
                                                           i=1
                                                                            |k|τ
 
@@ -2214,14 +2309,13 @@ First of all observe that for any fixed \(\alpha &gt;0\), \(\tau &gt;0\), the se
 
 <!--
 
-                                                                                                                                                                                                      
-                                                                                                                                                                                                 α
+                                                                                                                                                                                        
+                                                                                                                                                                                     α
                                                                                                                 τ
-                                                                                                               Rα := ∪k∈Zn \{0} Rα
-                                                                                                                                 τ
-                                                                                                                                   (k),           τ
-                                                                                                                                                 Rα (k) :=         ω ∈ Rn | |hk, ωi| <                     .                                       (5.53)
-                                                                                                                                                                                                |k|τ
+                                                                                                               Rα                τ
+                                                                                                                  := ∪k∈Zn \{0} Rα (k),           τ
+                                                                                                                                                 Rα (k) :=      ω ∈ Rn | |hk, ωi| <        .                                                       (5.53)
+                                                                                                                                                                                    |k|τ
 
 -->
 
@@ -2244,9 +2338,8 @@ For any bounded \(\Omega \subset \mathbb {R}^n\), the Lebesgue measure \(\mu \) 
 
                                                                                                                                                                               
                                                                                                                                                                        α
-                                                                                                                                     µ(Ω ∩ Rα
                                                                                                                                             τ
-                                                                                                                                              (k)) = O                             .                                                               (5.54)
+                                                                                                                                     µ(Ω ∩ Rα (k)) = O                             .                                                               (5.54)
                                                                                                                                                                      |k|τ +1
 
 -->
@@ -2267,8 +2360,10 @@ If \(\tau &gt; n-1\),
 
 <!--
 
+
+                                                                                                                                                                                                                                                   (5.55)
                                                                                                                                                      X
-                                                                                                                           µ (Rn \ ∆τα ) ∩ Ω) ≤            µ (∆τα (k) ∩ Ω) = O(α),                                                                 (5.55)
+                                                                                                                           µ (Rn \ ∆τα ) ∩ Ω) ≤            µ (∆τα (k) ∩ Ω) = O(α),
                                                                                                                                                     k∈Zn
 
 
@@ -2324,9 +2419,10 @@ Let’s go back to hamiltonian systems. In what follows, we assume that the unpe
 
 <!--
 
-                                                                          
+
                                                               ∂ 2 H0 (I)
-                                                    det                        6= 0,     ∀I = (I1 , . . . , In ) ∈ I ⊂ Rn .                                                                        (5.57)                 --><a id="eq:Hnondeg"></a><!--
+                                                                          
+                                                    det                        6= 0,     ∀I = (I1 , . . . , In ) ∈ I ⊂ Rn .                                                                     (5.57)               --><a id="eq:Hnondeg"></a><!--
                                                                ∂Ij ∂Ik
 
 -->
@@ -2348,7 +2444,7 @@ Similarly as we have seen for Legendre transformations, non–degenerate hamilto
 <!--
 
                                                                                        ∂H0 (I)
-                                                                 I 7→ ω(I) =                   .                                                                                       (5.58)                  --><a id="eq:H0omegalocaldiffeo"></a><!--
+                                                                 I 7→ ω(I) =                   .                                                                                       (5.58)            --><a id="eq:H0omegalocaldiffeo"></a><!--
                                                                                          ∂I
 -->
 
@@ -2397,15 +2493,15 @@ We are finally ready to state the KAM theorem.
 </p>
 <div class="amsthmbodyplain">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-349"></a>
-<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.5</span></span><span class="amsthmnoteplain"> (KAM theorem)</span>.                          Let \(H_0(I)\), \(I\in \mathcal {I}\subset
-\mathbb {R}^n\), be a non–degenerate hamiltonian such that
+<span class="listmarker"><a id="hm-autopage-352"></a>
+<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.5</span></span><span class="amsthmnoteplain"> (KAM theorem)</span>. </span> Let \(H_0(I)\), \(I\in \mathcal
+{I}\subset \mathbb {R}^n\), be a non–degenerate hamiltonian such that
 </p>
 
 <span class="hidden"> \(\seteqnumber{0}{5.}{59}\)</span>
@@ -2439,7 +2535,7 @@ is a diffeomorphism. Assume that the perturbed hamiltonian
 
 
 
-                                                                                                             Hϵ = H0 (I) + ϵHpert (I, ϕ),                                                                                                      (5.61)
+                                                                                                             H = H0 (I) + Hpert (I, φ),                                                                                                      (5.61)
 
 -->
 
@@ -2463,7 +2559,7 @@ is real analytic on \(\overline {\mathcal {I}}\times \mathbb {T}^n\). Then, ther
 
 
 
-                                                                                                                       |ϵ| < δα2                                                                                                               (5.62)
+                                                                                                                       || < δα2                                                                                                               (5.62)
 
 -->
 
@@ -2489,15 +2585,15 @@ all the invariant tori of the unperturbed system with \(\omega \in \Omega _\alph
 </div>
 <div class="amsthmbodydefinition">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-350"></a>
-<span class="amsthmnamedefinition">Remark</span><span class="amsthmnumberdefinition"> <span class="textup">5.2</span></span>.                      Here, by being real analytic on \(\overline {\mathcal {I}}\times \mathbb {T}^n\) we mean that
-the analyticity extends to a uniform neighborhood of \(\mathcal {I}\).
+<span class="listmarker"><a id="hm-autopage-353"></a>
+<span class="amsthmnamedefinition">Remark</span><span class="amsthmnumberdefinition"> <span class="textup">5.2</span></span>. </span> Here, by being real analytic on \(\overline {\mathcal {I}}\times \mathbb {T}^n\) we
+mean that the analyticity extends to a uniform neighborhood of \(\mathcal {I}\).
 </p>
 
 </li>
@@ -2517,15 +2613,15 @@ probability \(1-O(\alpha )\).
 </p>
 <div class="amsthmbodydefinition">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-351"></a>
-<span class="amsthmnamedefinition">Remark</span><span class="amsthmnumberdefinition"> <span class="textup">5.3</span></span>.                        The hamiltonian nature of the equations is almost indispensable. Analogous results are true for
-reversible systems, but in all cases the system has to be conservative: any kind of dissipation immediately destroys the Cantor family of tori, although isolated ones may persist as attractors.
+<span class="listmarker"><a id="hm-autopage-354"></a>
+<span class="amsthmnamedefinition">Remark</span><span class="amsthmnumberdefinition"> <span class="textup">5.3</span></span>. </span> The hamiltonian nature of the equations is almost indispensable. Analogous results are true
+for reversible systems, but in all cases the system has to be conservative: any kind of dissipation immediately destroys the Cantor family of tori, although isolated ones may persist as attractors.
 </p>
 
 </li>
@@ -2536,18 +2632,21 @@ reversible systems, but in all cases the system has to be conservative: any kind
 
 <p>
 Every proof of KAM theorem is complicated. After all, KAM theory is “one of the big mathematical achievements” of the 20th century, as commented by Winfried Scharlau in 1992 on the occasion of the award of the Cantor medal to Jürgen Moser.
-We will omit the proof here, and refer the interested reader to [<a href="index.html#??">Kna18</a>, Chapter 15] and [<a href="index.html#??">P0̈1</a>]. For a nice and readable account of KAM theory and its developments, you can refer to
-[<a href="index.html#??">Bro04</a>].
+We will omit the proof here, and refer the interested reader to [<a href="chapter-6.html#LWR-ht-cite.0@book:knauf">Kna18</a>, Chapter 15] and [<a href="chapter-6.html#LWR-ht-cite.0@poschel2001">P0̈1</a>]. For a nice and readable
+account of KAM theory and its developments, you can refer to [<a href="chapter-6.html#LWR-ht-cite.0@Broer2004">Bro04</a>].
 </p>
-<!--................................-->
-<h4 id="autosec-352"><span class="sectionnumber">5.4&#x2003;</span>Nekhoroshev theorem</h4>
-<a id="hm-autopage-352"></a>
+<!--
+...... section Nekhoroshev theorem ......
+-->
+<h4 id="autosec-355"><span class="sectionnumber">5.4&#x2003;</span>Nekhoroshev theorem</h4>
+<a id="hm-autopage-355"></a>
 
 
 <p>
 In this section we will briefly discuss another approach to the perturbation theory of integrable systems developed by Nekhoroshev at the end of the 1970s. This is a less known but extremely useful result for perturbation theory which deals with long
-time stability of the perturbed orbits. We will state a simpler version of the original theorem, as presented in [<a href="index.html#??">BGG85</a>]. An accessible proof of a slightly more general statement can be found in [<a
-href="index.html#??">P9̈3</a>]. For a more detailed and general account, including applications to celestial mechanics, please refer to [<a href="index.html#??">Arn10</a>, Chapter 8] and [<a href="index.html#??">AKN06</a>, Chapter 6].
+time stability of the perturbed orbits. We will state a simpler version of the original theorem, as presented in [<a href="chapter-6.html#LWR-ht-cite.0@Benettin1985">BGG85</a>]. An accessible proof of a slightly more general statement can be
+found in [<a href="chapter-6.html#LWR-ht-cite.0@Poschel1993">P9̈3</a>]. For a more detailed and general account, including applications to celestial mechanics, please refer to [<a
+href="chapter-6.html#LWR-ht-cite.0@book:celletti">Arn10</a>, Chapter 8] and [<a href="chapter-6.html#LWR-ht-cite.0@book:arnoldcelestial">AKN06</a>, Chapter 6].
 </p>
 
 <p>
@@ -2565,7 +2664,7 @@ It turns out that the answer is yes, and the result is stronger than one may exp
 <!--
 
 
-                                                                                                                        |t| < T (ϵ) ∼ e1/ϵ .                                                                                                             (5.63)
+                                                                                                                        |t| < T () ∼ e1/ .                                                                                                             (5.63)
 
 -->
 
@@ -2586,7 +2685,7 @@ The starting point is an analytical hamiltonian of the usual form
 <!--
 
 
-                                                       Hϵ = H0 (I) + ϵHpert (I, ϕ),   (I, ϕ) ∈ I × Tn ,                                                      (5.64)                                                         --><a id="eq:hamneko"></a><!--
+                                                       H = H0 (I) + Hpert (I, φ),   (I, φ) ∈ I × Tn ,                                                      (5.64)                                                         --><a id="eq:hamneko"></a><!--
 
 -->
 
@@ -2614,11 +2713,11 @@ We say that the unperturbed hamiltonian \(H_0\) is a <em>uniformly convex</em> f
 
 <!--
 
-                                                                                                                X
-                                                                                                                n
-                                                                                                                  ∂ 2 H0 (I)                   X
-                                                                                                                                               n
-                                                                                                                                 Xi Xj ≥ λ           Xi2 .                                                                                               (5.65)
+                                                                                                                n                              n
+                                                                                                                  ∂ 2 H0 (I)
+                                                                                                                                                                                                                                                         (5.65)
+                                                                                                                X                              X
+                                                                                                                                 Xi Xj ≥ λ           Xi2 .
                                                                                                                i,j=1
                                                                                                                        ∂Ii ∂Ij                 i=1
 
@@ -2642,15 +2741,15 @@ Finally, given a positive number \(\delta &gt;0\), we denote \(\mathcal {I}_\del
 </p>
 <div class="amsthmbodyplain">
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 
 <li>
 <p>
-<a id="hm-autopage-353"></a>
-<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.6</span></span><span class="amsthmnoteplain"> (Nekhoroshev)</span>.                            Let \(H_\epsilon \) be an hamiltonian of the form
-<span class="textup">(<a href="chapter-5.html#eq:hamneko">5.64</a>)</span> with \(H_0\) uniformly convex. Then there exists positive numbers \(a,b,\alpha ,\beta ,\epsilon _0\in \mathbb {R}_+\) such that for any \(|\epsilon
+<span class="listmarker"><a id="hm-autopage-356"></a>
+<span class="amsthmnameplain">Theorem</span><span class="amsthmnumberplain"> <span class="textup">5.6</span></span><span class="amsthmnoteplain"> (Nekhoroshev)</span>. </span> Let \(H_\epsilon \) be an hamiltonian of the
+form <span class="textup">(<a href="chapter-5.html#eq:hamneko">5.64</a>)</span> with \(H_0\) uniformly convex. Then there exists positive numbers \(a,b,\alpha ,\beta ,\epsilon _0\in \mathbb {R}_+\) such that for any \(|\epsilon
 |&lt; \epsilon _0\) and for any solution \((\phi (t), I(t))\) of Hamilton’s equations
 </p>
 
@@ -2659,9 +2758,9 @@ Finally, given a positive number \(\delta &gt;0\), we denote \(\mathcal {I}_\del
 <!--
 
 
-                                                                                                                ∂Hϵ             ∂Hϵ
-                                                                                                        ϕ̇k =       ,   I˙k = −     ,        k = 1, . . . , n,                                                                                      (5.66)
-                                                                                                                ∂Ik             ∂ϕk
+                                                                                                                ∂H             ∂H
+                                                                                                        φ̇k =       ,   I˙k = −     ,        k = 1, . . . , n,                                                                                      (5.66)
+                                                                                                                ∂Ik             ∂φk
 
 -->
 
@@ -2685,7 +2784,7 @@ it holds that
 
 
 
-                                                                                                                    |I(t) − I(0)| < α|ϵ|a                                                                                                           (5.67)
+                                                                                                                    |I(t) − I(0)| < α||a                                                                                                           (5.67)
 
 -->
 
@@ -2709,7 +2808,7 @@ for all initial conditions \((\phi (0), I(0))\) satisfying
 
 
 
-                                                                                                                 I(0) ∈ Iδ       for   δ = α|ϵ|a                                                                                                    (5.68)
+                                                                                                                 I(0) ∈ Iδ       for   δ = α||a                                                                                                    (5.68)
 
 -->
 
@@ -2732,9 +2831,9 @@ and for all \(t\) such that
 <!--
 
                                                                                                                              r             b
-                                                                                                                                 ϵ0        ϵ0
+                                                                                                                                 0        0
                                                                                                                    |t| ≤ β          exp        .                                                                                                    (5.69)
-                                                                                                                                  ϵ        ϵb
+                                                                                                                                          b
 
 -->
 
@@ -2763,23 +2862,23 @@ and for all \(t\) such that
 This theorem does not exclude the chaotic motion of the variables \(I\), but guarantees that their variation remains small for extremely long times – which may for example surpass the lifetime of the physical system itself. In fact, one of the most
 important outcomes of Nekhoroshev is the long–term stability of various celestial systems. To cite a few, it helped understand motions observed in the asteroid belt and to show the stability of the motion of some restricted planetary problems (for
 example, the Sun-Jupiter-Saturn system or the planar Sun-Jupiter-Saturn-Uranus system), for which it implies that they remain close to an invariant torus of the system for times comparable to Solar System lifetime [<a
-href="index.html#??">Guz15</a>]. Indeed, one of the motivations behind Nekhoroshev idea is the analysis of the stability of the Trojan asteroids and the \(L_4, L_5\) Lagrange points of equilibiria.
+href="chapter-6.html#LWR-ht-cite.0@Guzzo2015">Guz15</a>]. Indeed, one of the motivations behind Nekhoroshev idea is the analysis of the stability of the Trojan asteroids and the \(L_4, L_5\) Lagrange points of equilibiria.
 </p>
 
 <p>
 The KAM theorem can be considered the turning point in the study of deterministic chaos, a broad and lively topic that had huge impact also outside classical mechanics. Many of the ideas in these chapters are at the hearth of ideas in perturbation
-theory of operators and semi-classical mechanics. For an overview of the classical aspects of deterministic chaos, with an emphasis on the influence of KAM theory, you can refer to the beautiful paper [<a href="index.html#??">MR11</a>].
+theory of operators and semi-classical mechanics. For an overview of the classical aspects of deterministic chaos, with an emphasis on the influence of KAM theory, you can refer to the beautiful paper [<a
+href="chapter-6.html#LWR-ht-cite.0@zbMATH05911037">MR11</a>].
 </p>
 
 </section>
 
 </main>
 
-</div>
-
 
 <nav class="botnavigation"><a href="index.html" class="linkhome" >
 Home</a></nav>
 
+</div><!-- grid -->
 </body>
 </html>

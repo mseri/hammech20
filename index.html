@@ -5,9 +5,6 @@
 <meta name="generator" content="LaTeX Lwarp package" />
 <meta name="description" content="Lecture notes for Hamiltonian Mechanics" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!--[if lt IE 9]>
-<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<![endif]-->
 <title>Hamiltonian Mechanics</title>
 <link rel="stylesheet" type="text/css" href="lwarp.css" />
 
@@ -34,8 +31,8 @@ MathJax = {
     },
     startup: {
          ready() {
-             //      These would be replaced by import commands if you wanted to make
-             //      a proper extension.
+             //       These would be replaced by import commands if you wanted to make
+             //       a proper extension.
              const Configuration = MathJax._.input.tex.Configuration.Configuration;
              const CommandMap = MathJax._.input.tex.SymbolMap.CommandMap;
              const Macro = MathJax._.input.tex.Symbol.Macro;
@@ -44,9 +41,9 @@ MathJax = {
              const expandable = MathJax._.util.Options.expandable;
 
 
-             //      Insert the replacement string into the TeX string, and check
-             //      that there haven't been too many maxro substitutions (prevents
-             //      infinite loops).
+             //       Insert the replacement string into the TeX string, and check
+             //       that there haven't been too many maxro substitutions (prevents
+             //       infinite loops).
              const useArgument = (parser, text) => {
                  parser.string = ParseUtil.addArgs(parser, text, parser.string.slice(parser.i));
                  parser.i = 0;
@@ -58,13 +55,14 @@ MathJax = {
              }
 
 
-             //      Create the command map for:
-             //          \ifstar, \ifnextchar, \ifblank, \ifstrequal, \seteqnumber
+             //       Create the command map for:
+             //          \ifstar, \ifnextchar, \ifblank, \ifstrequal, \gsub, \seteqnumber
              new CommandMap('Lwarp-macros', {
                  ifstar: 'IfstarFunction',
                  ifnextchar: 'IfnextcharFunction',
                  ifblank: 'IfblankFunction',
                  ifstrequal: 'IfstrequalFunction',
+                 gsubstitute: 'GsubstituteFunction',
                  seteqnumber: 'SeteqnumberFunction'
              }, {
                  //      This function implements an ifstar macro.
@@ -111,6 +109,16 @@ MathJax = {
                  },
 
 
+                 // This function implements a gsub macro.
+                 GsubstituteFunction(parser, name) {
+                     const gsubfirst = parser.GetArgument(name);
+                     const gsubsecond = parser.GetArgument(name);
+                     const gsubthird = parser.GetArgument(name);
+                     let gsubresult=gsubfirst.replace(gsubsecond, gsubthird);
+                     useArgument(parser, gsubresult);
+                 },
+
+
                  //      This function modifies the equation numbers.
                  SeteqnumberFunction(parser, name) {
                          //   Get the macro parameters
@@ -128,7 +136,7 @@ MathJax = {
              });
 
 
-             //      Create the Lwarp-macros package
+             //       Create the Lwarp-macros package
              Configuration.create('Lwarp-macros', {
                  handler: {macro: ['Lwarp-macros']}
              });
@@ -218,14 +226,14 @@ MathJax = {
 
 <script
          id="MathJax-script"
-         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
 ></script>
 
 </head>
 <body>
 
 
-<div class="bodywithoutsidetoc">
+<div class="homepagegrid">
 
 
 <main class="bodycontainer">
@@ -236,9 +244,9 @@ MathJax = {
 <a id="hm-autofile-0"></a>
 
 <!--MathJax customizations:-->
-
-
-<div class="hidden">
+<div data-nosnippet
+    style="display:none"
+>
 
 \(\newcommand{\footnotename}{footnote}\)
 
@@ -251,6 +259,8 @@ MathJax = {
 \(\let \LWRorighspace \hspace \)
 
 \(\renewcommand {\hspace }{\ifstar \LWRorighspace \LWRorighspace }\)
+
+\(\newcommand {\TextOrMath }[2]{#2}\)
 
 \(\newcommand {\mathnormal }[1]{{#1}}\)
 
@@ -380,6 +390,56 @@ MathJax = {
 
 \(\require {physics}\)
 
+\(\newcommand {\LWRphystrig }[2]{\ifblank {#1}{\textrm {#2}}{\textrm {#2}^{#1}}}\)
+
+\(\renewcommand {\sin }[1][]{\LWRphystrig {#1}{sin}}\)
+
+\(\renewcommand {\sinh }[1][]{\LWRphystrig {#1}{sinh}}\)
+
+\(\renewcommand {\arcsin }[1][]{\LWRphystrig {#1}{arcsin}}\)
+
+\(\renewcommand {\asin }[1][]{\LWRphystrig {#1}{asin}}\)
+
+\(\renewcommand {\cos }[1][]{\LWRphystrig {#1}{cos}}\)
+
+\(\renewcommand {\cosh }[1][]{\LWRphystrig {#1}{cosh}}\)
+
+\(\renewcommand {\arccos }[1][]{\LWRphystrig {#1}{arcos}}\)
+
+\(\renewcommand {\acos }[1][]{\LWRphystrig {#1}{acos}}\)
+
+\(\renewcommand {\tan }[1][]{\LWRphystrig {#1}{tan}}\)
+
+\(\renewcommand {\tanh }[1][]{\LWRphystrig {#1}{tanh}}\)
+
+\(\renewcommand {\arctan }[1][]{\LWRphystrig {#1}{arctan}}\)
+
+\(\renewcommand {\atan }[1][]{\LWRphystrig {#1}{atan}}\)
+
+\(\renewcommand {\csc }[1][]{\LWRphystrig {#1}{csc}}\)
+
+\(\renewcommand {\csch }[1][]{\LWRphystrig {#1}{csch}}\)
+
+\(\renewcommand {\arccsc }[1][]{\LWRphystrig {#1}{arccsc}}\)
+
+\(\renewcommand {\acsc }[1][]{\LWRphystrig {#1}{acsc}}\)
+
+\(\renewcommand {\sec }[1][]{\LWRphystrig {#1}{sec}}\)
+
+\(\renewcommand {\sech }[1][]{\LWRphystrig {#1}{sech}}\)
+
+\(\renewcommand {\arcsec }[1][]{\LWRphystrig {#1}{arcsec}}\)
+
+\(\renewcommand {\asec }[1][]{\LWRphystrig {#1}{asec}}\)
+
+\(\renewcommand {\cot }[1][]{\LWRphystrig {#1}{cot}}\)
+
+\(\renewcommand {\coth }[1][]{\LWRphystrig {#1}{coth}}\)
+
+\(\renewcommand {\arccot }[1][]{\LWRphystrig {#1}{arccot}}\)
+
+\(\renewcommand {\acot }[1][]{\LWRphystrig {#1}{acot}}\)
+
 \(\newcommand {\nicefrac }[3][]{\mathinner {{}^{#2}\!/\!_{#3}}}\)
 
 \(\newcommand {\unit }[2][]{#1 \mathinner {#2}}\)
@@ -441,318 +501,375 @@ University of Groningen<br />
 
 <p>
 Version 1.20 \(\alpha \)2<br />
-September 26, 2024
+December 7, 2026
 </p>
 </div>
-<!--................................-->
+<!--
+...... chapter Contents ......
+-->
 <h3 id="autosec-4">Contents</h3>
 <a id="hm-autopage-4"></a>
 
 
 
 <nav class="toc">
+
 <p>
 <a href="chapter-1.html#autosec-7" class="tocchapter" >
 <span class="sectionnumber">1</span>&#x2003;Classical mechanics</a>
 </p>
+
 
 <p>
 <a href="chapter-1.html#autosec-8" class="tocsection" >
 <span class="sectionnumber">1.1</span>&#x2003;Newtonian mechanics of point particles</a>
 </p>
 
+
 <p>
 <a href="chapter-1.html#autosec-14" class="tocsubsection" >
 <span class="sectionnumber">1.1.1</span>&#x2003;From particles to systems of particles</a>
 </p>
+
 
 <p>
 <a href="chapter-1.html#autosec-18" class="tocsection" >
 <span class="sectionnumber">1.2</span>&#x2003;Hamilton’s variational principle</a>
 </p>
 
+
 <p>
 <a href="chapter-1.html#autosec-28" class="tocsubsection" >
 <span class="sectionnumber">1.2.1</span>&#x2003;From Lagrange back to Newton</a>
 </p>
+
 
 <p>
 <a href="chapter-1.html#autosec-46" class="tocsection" >
 <span class="sectionnumber">1.3</span>&#x2003;First steps with conserved quantities</a>
 </p>
 
+
 <p>
 <a href="chapter-1.html#autosec-47" class="tocsubsection" >
 <span class="sectionnumber">1.3.1</span>&#x2003;One degree of freedom</a>
 </p>
+
 
 <p>
 <a href="chapter-1.html#autosec-54" class="tocsubsection" >
 <span class="sectionnumber">1.3.2</span>&#x2003;Conservation of energy</a>
 </p>
 
+
 <p>
 <a href="chapter-1.html#autosec-59" class="tocsubsection" >
 <span class="sectionnumber">1.3.3</span>&#x2003;The phase portrait strikes back</a>
 </p>
+
 
 <p>
 <a href="chapter-1.html#autosec-71" class="tocsection" >
 <span class="sectionnumber">1.4</span>&#x2003;Euler-Lagrange equations on smooth manifolds</a>
 </p>
 
+
 <p>
 <a href="chapter-2.html#autosec-82" class="tocchapter" >
 <span class="sectionnumber">2</span>&#x2003;Conservation Laws</a>
 </p>
+
 
 <p>
 <a href="chapter-2.html#autosec-83" class="tocsection" >
 <span class="sectionnumber">2.1</span>&#x2003;Noether theorem</a>
 </p>
 
+
 <p>
 <a href="chapter-2.html#autosec-95" class="tocsubsection" >
 <span class="sectionnumber">2.1.1</span>&#x2003;Homogeneity of space: total momentum</a>
 </p>
+
 
 <p>
 <a href="chapter-2.html#autosec-99" class="tocsubsection" >
 <span class="sectionnumber">2.1.2</span>&#x2003;Isotropy of space: angular momentum</a>
 </p>
 
+
 <p>
 <a href="chapter-2.html#autosec-106" class="tocsubsection" >
 <span class="sectionnumber">2.1.3</span>&#x2003;Homogeneity of time: the energy</a>
 </p>
+
 
 <p>
 <a href="chapter-2.html#autosec-107" class="tocsubsection" >
 <span class="sectionnumber">2.1.4</span>&#x2003;Scale invariance: Kepler’s third law</a>
 </p>
 
+
 <p>
 <a href="chapter-2.html#autosec-113" class="tocsection" >
 <span class="sectionnumber">2.2</span>&#x2003;The spherical pendulum</a>
 </p>
+
 
 <p>
 <a href="chapter-2.html#autosec-116" class="tocsection" >
 <span class="sectionnumber">2.3</span>&#x2003;Intermezzo: small oscillations</a>
 </p>
 
+
 <p>
 <a href="chapter-2.html#autosec-121" class="tocsubsection" >
 <span class="sectionnumber">2.3.1</span>&#x2003;Decomposition into characteristic oscillations</a>
 </p>
+
 
 <p>
 <a href="chapter-2.html#autosec-123" class="tocsubsection" >
 <span class="sectionnumber">2.3.2</span>&#x2003;The double pendulum</a>
 </p>
 
+
 <p>
 <a href="chapter-2.html#autosec-124" class="tocsubsection" >
 <span class="sectionnumber">2.3.3</span>&#x2003;The linear triatomic molecule</a>
 </p>
+
 
 <p>
 <a href="chapter-2.html#autosec-125" class="tocsubsection" >
 <span class="sectionnumber">2.3.4</span>&#x2003;Zero modes</a>
 </p>
 
+
 <p>
 <a href="chapter-2.html#autosec-127" class="tocsection" >
 <span class="sectionnumber">2.4</span>&#x2003;Motion in a central potential</a>
 </p>
 
+
 <p>
-<a href="chapter-2.html#autosec-136" class="tocsubsection" >
+<a href="chapter-2.html#autosec-140" class="tocsubsection" >
 <span class="sectionnumber">2.4.1</span>&#x2003;Kepler’s problem</a>
 </p>
 
+
 <p>
-<a href="chapter-2.html#autosec-146" class="tocsection" >
+<a href="chapter-2.html#autosec-150" class="tocsection" >
 <span class="sectionnumber">2.5</span>&#x2003;D’Alembert principle and systems with constraints</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-161" class="tocchapter" >
+<a href="chapter-3.html#autosec-165" class="tocchapter" >
 <span class="sectionnumber">3</span>&#x2003;Hamiltonian mechanics</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-162" class="tocsection" >
+<a href="chapter-3.html#autosec-166" class="tocsection" >
 <span class="sectionnumber">3.1</span>&#x2003;The Legendre Transform in the euclidean plane</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-164" class="tocsection" >
+<a href="chapter-3.html#autosec-168" class="tocsection" >
 <span class="sectionnumber">3.2</span>&#x2003;Intermezzo: cotangent bundle and differential forms</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-165" class="tocsection" >
+<a href="chapter-3.html#autosec-169" class="tocsection" >
 <span class="sectionnumber">3.3</span>&#x2003;The Legendre Transform</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-186" class="tocsection" >
+<a href="chapter-3.html#autosec-190" class="tocsection" >
 <span class="sectionnumber">3.4</span>&#x2003;Poisson brackets and first integrals of motion</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-197" class="tocsubsection" >
+<a href="chapter-3.html#autosec-201" class="tocsubsection" >
 <span class="sectionnumber">3.4.1</span>&#x2003;The symplectic matrix</a>
 </p>
 
-<p>
-<a href="chapter-3.html#autosec-198" class="tocsubsection" >
-<span class="sectionnumber">3.4.2</span>&#x2003;A brief detour on time-dependent hamiltonians</a>
-</p>
 
 <p>
-<a href="chapter-3.html#autosec-199" class="tocsection" >
+<a href="chapter-3.html#autosec-202" class="tocsection" >
 <span class="sectionnumber">3.5</span>&#x2003;Variational principles of hamiltonian mechanics</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-212" class="tocsection" >
+<a href="chapter-3.html#autosec-215" class="tocsection" >
 <span class="sectionnumber">3.6</span>&#x2003;Canonical transformations</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-218" class="tocsubsection" >
+<a href="chapter-3.html#autosec-221" class="tocsubsection" >
 <span class="sectionnumber">3.6.1</span>&#x2003;Hamiltonian vector fields</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-226" class="tocsubsection" >
+<a href="chapter-3.html#autosec-229" class="tocsubsection" >
 <span class="sectionnumber">3.6.2</span>&#x2003;The hamiltonian Noether theorem</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-234" class="tocsection" >
+<a href="chapter-3.html#autosec-237" class="tocsection" >
 <span class="sectionnumber">3.7</span>&#x2003;The symplectic structure on the cotangent bundle</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-248" class="tocsubsection" >
+<a href="chapter-3.html#autosec-251" class="tocsubsection" >
 <span class="sectionnumber">3.7.1</span>&#x2003;Symplectomorphisms and generating functions</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-256" class="tocsubsection" >
+<a href="chapter-3.html#autosec-259" class="tocsubsection" >
 <span class="sectionnumber">3.7.2</span>&#x2003;Darboux Theorem</a>
 </p>
 
+
 <p>
-<a href="chapter-3.html#autosec-261" class="tocsubsection" >
+<a href="chapter-3.html#autosec-264" class="tocsubsection" >
 <span class="sectionnumber">3.7.3</span>&#x2003;Liouville theorem</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-269" class="tocchapter" >
+<a href="chapter-4.html#autosec-272" class="tocchapter" >
 <span class="sectionnumber">4</span>&#x2003;Integrable systems</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-270" class="tocsection" >
+<a href="chapter-4.html#autosec-273" class="tocsection" >
 <span class="sectionnumber">4.1</span>&#x2003;Lagrangian submanifolds</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-279" class="tocsection" >
+<a href="chapter-4.html#autosec-282" class="tocsection" >
 <span class="sectionnumber">4.2</span>&#x2003;Canonical transformations revisited</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-281" class="tocsubsection" >
+<a href="chapter-4.html#autosec-284" class="tocsubsection" >
 <span class="sectionnumber">4.2.1</span>&#x2003;The generating function \(S_1\)</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-286" class="tocsubsection" >
+<a href="chapter-4.html#autosec-289" class="tocsubsection" >
 <span class="sectionnumber">4.2.2</span>&#x2003;The generating functions \(S_2\) and \(S_3\)</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-291" class="tocsubsection" >
+<a href="chapter-4.html#autosec-294" class="tocsubsection" >
 <span class="sectionnumber">4.2.3</span>&#x2003;Infinitesimal canonical transformations</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-295" class="tocsubsection" >
+<a href="chapter-4.html#autosec-298" class="tocsubsection" >
 <span class="sectionnumber">4.2.4</span>&#x2003;Time-dependent hamiltonian systems</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-302" class="tocsection" >
+<a href="chapter-4.html#autosec-305" class="tocsection" >
 <span class="sectionnumber">4.3</span>&#x2003;Hamilton-Jacobi equations</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-305" class="tocsubsection" >
+<a href="chapter-4.html#autosec-308" class="tocsubsection" >
 <span class="sectionnumber">4.3.1</span>&#x2003;Separable hamiltonians</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-310" class="tocsubsection" >
+<a href="chapter-4.html#autosec-313" class="tocsubsection" >
 <span class="sectionnumber">4.3.2</span>&#x2003;A few exercises</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-316" class="tocsection" >
+<a href="chapter-4.html#autosec-319" class="tocsection" >
 <span class="sectionnumber">4.4</span>&#x2003;The Liouville-Arnold theorem</a>
 </p>
 
+
 <p>
-<a href="chapter-4.html#autosec-327" class="tocsubsection" >
+<a href="chapter-4.html#autosec-330" class="tocsubsection" >
 <span class="sectionnumber">4.4.1</span>&#x2003;Action-angle variables</a>
 </p>
 
+
 <p>
-<a href="chapter-5.html#autosec-335" class="tocchapter" >
+<a href="chapter-5.html#autosec-338" class="tocchapter" >
 <span class="sectionnumber">5</span>&#x2003;Hamiltonian perturbation theory</a>
 </p>
 
+
 <p>
-<a href="chapter-5.html#autosec-336" class="tocsection" >
+<a href="chapter-5.html#autosec-339" class="tocsection" >
 <span class="sectionnumber">5.1</span>&#x2003;Small oscillations revisited</a>
 </p>
 
+
 <p>
-<a href="chapter-5.html#autosec-344" class="tocsection" >
+<a href="chapter-5.html#autosec-347" class="tocsection" >
 <span class="sectionnumber">5.2</span>&#x2003;Birkhoff normal forms</a>
 </p>
 
+
 <p>
-<a href="chapter-5.html#autosec-348" class="tocsection" >
+<a href="chapter-5.html#autosec-351" class="tocsection" >
 <span class="sectionnumber">5.3</span>&#x2003;A brief look at KAM theory</a>
 </p>
 
+
 <p>
-<a href="chapter-5.html#autosec-352" class="tocsection" >
+<a href="chapter-5.html#autosec-355" class="tocsection" >
 <span class="sectionnumber">5.4</span>&#x2003;Nekhoroshev theorem</a>
 </p>
 
+
 <p>
-<a href="chapter-6.html#autosec-355" class="tocchapter" >
+<a href="chapter-6.html#autosec-358" class="tocchapter" >
 <span class="sectionnumber">6</span>&#x2003;Conclusion</a>
 </p>
 
+
 <p>
-<a href="chapter-6.html#autosec-355" class="tocchapter" >
+<a href="chapter-6.html#autosec-359" class="tocchapter" >
 Bibliography</a>
 </p>
 
+
 <p>
-<a href="index.html#autosec-356" class="tocchapter" >
+<a href="chapter-6.html#autosec-360" class="tocchapter" >
 Index</a>
 </p>
-
 </nav>
-<!--................................-->
+<!--
+...... chapter Preface ......
+-->
 <h3 id="autosec-5">Preface</h3>
 <a id="hm-autopage-5"></a>
 
@@ -771,19 +888,21 @@ Index</a>
 
 <p>
 The literature on classical (or analytical, as it was called by Lagrange) mechanics is full of good material. Different sources present the topic from different perspectives and with different points of view, and may suite different people differently. In
-these lecture notes I am iterating on my perspective. The approach I am taking has been heavily influenced by [<a href="index.html#??">Arn89</a>; <a href="index.html#??">Kna18</a>; <a href="index.html#??">Dub10</a>; <a
-href="index.html#??">Low12</a>; <a href="index.html#??">MR99</a>; <a href="index.html#??">Ton05</a>; <a href="index.html#??">Lan+76</a>].
+these lecture notes I am iterating on my perspective. The approach I am taking has been heavily influenced by [<a href="chapter-6.html#LWR-ht-cite.0@book:arnold">Arn89</a>; <a
+href="chapter-6.html#LWR-ht-cite.0@book:knauf">Kna18</a>; <a href="chapter-6.html#LWR-ht-cite.0@lectures:dubrovin">Dub10</a>; <a href="chapter-6.html#LWR-ht-cite.0@book:lowenstein">Low12</a>; <a
+href="chapter-6.html#LWR-ht-cite.0@book:marsdenratiu">MR99</a>; <a href="chapter-6.html#LWR-ht-cite.0@lectures:tong">Ton05</a>; <a href="chapter-6.html#LWR-ht-cite.0@landau1976mechanics">Lan+76</a>].
 </p>
 
 <p>
-The book [<a href="index.html#??">Kna18</a>] will be a good extra reference for the course. In addition to being a good introduction to many topics in classical mechanics that we will not have time to discuss during the lectures, it covers almost
-all the material that we will treat in chapters 1, 6, 8, 10, 11, 13, 15. Furthermore, the book can be freely and legally accessed via the University proxy using the <a href="https://link.springer.com/book/10.1007%2F978-3-662-55774-7"
-target="_blank" >SpringerLink</a> service.
+The book [<a href="chapter-6.html#LWR-ht-cite.0@book:knauf">Kna18</a>] will be a good extra reference for the course. In addition to being a good introduction to many topics in classical mechanics that we will not have time to discuss during
+the lectures, it covers almost all the material that we will treat in chapters 1, 6, 8, 10, 11, 13, 15. Furthermore, the book can be freely and legally accessed via the University proxy using the <a
+href="https://link.springer.com/book/10.1007%2F978-3-662-55774-7" target="_blank" >SpringerLink</a> service.
 </p>
 
 <p>
-I had lots of fun reading [<a href="index.html#??">Sch19</a>], if none of the references above satisfies you, consider having a look at that. And for an unusual approach to the topic, centered around the idea that everything should be explicit
-enough to be directly computable by a computer, you can have a look at the marvellous [<a href="index.html#??">SW15</a>]. Finally, a good and enjoyable classical reference is [<a href="index.html#??">GPS13</a>].
+I had lots of fun reading [<a href="chapter-6.html#LWR-ht-cite.0@schwichtenberg2019no">Sch19</a>], if none of the references above satisfies you, consider having a look at that. And for an unusual approach to the topic, centered around the
+idea that everything should be explicit enough to be directly computable by a computer, you can have a look at the marvellous [<a href="chapter-6.html#LWR-ht-cite.0@book:sicm">SW15</a>]. Finally, a good and enjoyable classical reference is
+[<a href="chapter-6.html#LWR-ht-cite.0@goldstein2013classical">GPS13</a>].
 </p>
 
 <p>
@@ -811,8 +930,8 @@ Please don’t be afraid to send me comments to improve the course or the text a
 </p>
 
 <p>
-I am extremely grateful to Nithesh Balasubramanian, Senan Bird, Riccardo Bonetto, Josephine van Driel, Ramsay Duff, Mollie Jagoe-Brown, Jesse Mulder, Dijs de Neeling, Anouk Pelzer, Iisekki Rotko, Danique de Ruiter, Robbert Scholtens, Felix
-Semler, Albert Šilvans, Marit van Straaten and Jermain Wallé for their careful reading of the notes and their useful comments and corrections.
+I am extremely grateful to Nithesh Balasubramanian, Senan Bird, Riccardo Bonetto, Josephine van Driel, Ramsay Duff, Brian Elsinga, Mollie Jagoe-Brown, Jesse Mulder, Ruxandra Nastase, Dijs de Neeling, Anouk Pelzer, Iisekki Rotko, Danique de
+Ruiter, Robbert Scholtens, Felix Semler, Albert Šilvans, Marit van Straaten, Cleon Teunissen and Jermain Wallé for their careful reading of the notes and their useful comments and corrections.
 </p>
 
 <p>
@@ -823,7 +942,6 @@ Last but not least, I owe a huge debt of gratitude to <a href="https://crojasmol
 
 </main>
 
-</div>
-
+</div><!-- grid -->
 </body>
 </html>

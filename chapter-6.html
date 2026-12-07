@@ -6,9 +6,6 @@
 <meta name="generator" content="LaTeX Lwarp package" />
 <meta name="description" content="Lecture notes for Hamiltonian Mechanics" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!--[if lt IE 9]>
-<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<![endif]-->
 <title>Hamiltonian Mechanics — Conclusion</title>
 <link rel="stylesheet" type="text/css" href="lwarp.css" />
 
@@ -35,8 +32,8 @@ MathJax = {
     },
     startup: {
          ready() {
-             //      These would be replaced by import commands if you wanted to make
-             //      a proper extension.
+             //       These would be replaced by import commands if you wanted to make
+             //       a proper extension.
              const Configuration = MathJax._.input.tex.Configuration.Configuration;
              const CommandMap = MathJax._.input.tex.SymbolMap.CommandMap;
              const Macro = MathJax._.input.tex.Symbol.Macro;
@@ -45,9 +42,9 @@ MathJax = {
              const expandable = MathJax._.util.Options.expandable;
 
 
-             //      Insert the replacement string into the TeX string, and check
-             //      that there haven't been too many maxro substitutions (prevents
-             //      infinite loops).
+             //       Insert the replacement string into the TeX string, and check
+             //       that there haven't been too many maxro substitutions (prevents
+             //       infinite loops).
              const useArgument = (parser, text) => {
                  parser.string = ParseUtil.addArgs(parser, text, parser.string.slice(parser.i));
                  parser.i = 0;
@@ -59,13 +56,14 @@ MathJax = {
              }
 
 
-             //      Create the command map for:
-             //          \ifstar, \ifnextchar, \ifblank, \ifstrequal, \seteqnumber
+             //       Create the command map for:
+             //          \ifstar, \ifnextchar, \ifblank, \ifstrequal, \gsub, \seteqnumber
              new CommandMap('Lwarp-macros', {
                  ifstar: 'IfstarFunction',
                  ifnextchar: 'IfnextcharFunction',
                  ifblank: 'IfblankFunction',
                  ifstrequal: 'IfstrequalFunction',
+                 gsubstitute: 'GsubstituteFunction',
                  seteqnumber: 'SeteqnumberFunction'
              }, {
                  //      This function implements an ifstar macro.
@@ -112,6 +110,16 @@ MathJax = {
                  },
 
 
+                 // This function implements a gsub macro.
+                 GsubstituteFunction(parser, name) {
+                     const gsubfirst = parser.GetArgument(name);
+                     const gsubsecond = parser.GetArgument(name);
+                     const gsubthird = parser.GetArgument(name);
+                     let gsubresult=gsubfirst.replace(gsubsecond, gsubthird);
+                     useArgument(parser, gsubresult);
+                 },
+
+
                  //      This function modifies the equation numbers.
                  SeteqnumberFunction(parser, name) {
                          //   Get the macro parameters
@@ -129,7 +137,7 @@ MathJax = {
              });
 
 
-             //      Create the Lwarp-macros package
+             //       Create the Lwarp-macros package
              Configuration.create('Lwarp-macros', {
                  handler: {macro: ['Lwarp-macros']}
              });
@@ -219,19 +227,19 @@ MathJax = {
 
 <script
          id="MathJax-script"
-         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
 ></script>
 
 </head>
 <body>
 
 
-<a id="hm-autopage-354"></a>
+<a id="hm-autopage-357"></a>
+<div class="pagegrid">
+
+
 <nav class="topnavigation"><a href="index.html" class="linkhome" >
 Home</a></nav>
-
-
-<div class="bodyandsidetoc">
 <div class="sidetoccontainer">
 
 
@@ -318,133 +326,133 @@ Home</a>
 
 
 <p>
-<a href="chapter-2.html#autosec-146" class="tocsection" >
+<a href="chapter-2.html#autosec-150" class="tocsection" >
 <span class="sectionnumber">2.5</span>&#x2003;D’Alembert principle and systems with constraints</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-161" class="tocchapter" >
+<a href="chapter-3.html#autosec-165" class="tocchapter" >
 <span class="sectionnumber">3</span>&#x2003;Hamiltonian mechanics</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-162" class="tocsection" >
+<a href="chapter-3.html#autosec-166" class="tocsection" >
 <span class="sectionnumber">3.1</span>&#x2003;The Legendre Transform in the euclidean plane</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-164" class="tocsection" >
+<a href="chapter-3.html#autosec-168" class="tocsection" >
 <span class="sectionnumber">3.2</span>&#x2003;Intermezzo: cotangent bundle and differential forms</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-165" class="tocsection" >
+<a href="chapter-3.html#autosec-169" class="tocsection" >
 <span class="sectionnumber">3.3</span>&#x2003;The Legendre Transform</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-186" class="tocsection" >
+<a href="chapter-3.html#autosec-190" class="tocsection" >
 <span class="sectionnumber">3.4</span>&#x2003;Poisson brackets and first integrals of motion</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-199" class="tocsection" >
+<a href="chapter-3.html#autosec-202" class="tocsection" >
 <span class="sectionnumber">3.5</span>&#x2003;Variational principles of hamiltonian mechanics</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-212" class="tocsection" >
+<a href="chapter-3.html#autosec-215" class="tocsection" >
 <span class="sectionnumber">3.6</span>&#x2003;Canonical transformations</a>
 </p>
 
 
 <p>
-<a href="chapter-3.html#autosec-234" class="tocsection" >
+<a href="chapter-3.html#autosec-237" class="tocsection" >
 <span class="sectionnumber">3.7</span>&#x2003;The symplectic structure on the cotangent bundle</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-269" class="tocchapter" >
+<a href="chapter-4.html#autosec-272" class="tocchapter" >
 <span class="sectionnumber">4</span>&#x2003;Integrable systems</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-270" class="tocsection" >
+<a href="chapter-4.html#autosec-273" class="tocsection" >
 <span class="sectionnumber">4.1</span>&#x2003;Lagrangian submanifolds</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-279" class="tocsection" >
+<a href="chapter-4.html#autosec-282" class="tocsection" >
 <span class="sectionnumber">4.2</span>&#x2003;Canonical transformations revisited</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-302" class="tocsection" >
+<a href="chapter-4.html#autosec-305" class="tocsection" >
 <span class="sectionnumber">4.3</span>&#x2003;Hamilton-Jacobi equations</a>
 </p>
 
 
 <p>
-<a href="chapter-4.html#autosec-316" class="tocsection" >
+<a href="chapter-4.html#autosec-319" class="tocsection" >
 <span class="sectionnumber">4.4</span>&#x2003;The Liouville-Arnold theorem</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-335" class="tocchapter" >
+<a href="chapter-5.html#autosec-338" class="tocchapter" >
 <span class="sectionnumber">5</span>&#x2003;Hamiltonian perturbation theory</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-336" class="tocsection" >
+<a href="chapter-5.html#autosec-339" class="tocsection" >
 <span class="sectionnumber">5.1</span>&#x2003;Small oscillations revisited</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-344" class="tocsection" >
+<a href="chapter-5.html#autosec-347" class="tocsection" >
 <span class="sectionnumber">5.2</span>&#x2003;Birkhoff normal forms</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-348" class="tocsection" >
+<a href="chapter-5.html#autosec-351" class="tocsection" >
 <span class="sectionnumber">5.3</span>&#x2003;A brief look at KAM theory</a>
 </p>
 
 
 <p>
-<a href="chapter-5.html#autosec-352" class="tocsection" >
+<a href="chapter-5.html#autosec-355" class="tocsection" >
 <span class="sectionnumber">5.4</span>&#x2003;Nekhoroshev theorem</a>
 </p>
 
 
 <p>
-<a href="chapter-6.html#autosec-355" class="tocchapter" >
+<a href="chapter-6.html#autosec-358" class="tocchapter" >
 <span class="sectionnumber">6</span>&#x2003;Conclusion</a>
 </p>
 
 
 <p>
-<a href="chapter-6.html#autosec-355" class="tocchapter" >
+<a href="chapter-6.html#autosec-359" class="tocchapter" >
 Bibliography</a>
 </p>
 
 
 <p>
-<a href="index.html#autosec-356" class="tocchapter" >
+<a href="chapter-6.html#autosec-360" class="tocchapter" >
 Index</a>
 </p>
 
@@ -464,9 +472,9 @@ Index</a>
 <h1>Hamiltonian Mechanics</h1>
 
 <!--MathJax customizations:-->
-
-
-<div class="hidden">
+<div data-nosnippet
+    style="display:none"
+>
 
 \(\newcommand{\footnotename}{footnote}\)
 
@@ -479,6 +487,8 @@ Index</a>
 \(\let \LWRorighspace \hspace \)
 
 \(\renewcommand {\hspace }{\ifstar \LWRorighspace \LWRorighspace }\)
+
+\(\newcommand {\TextOrMath }[2]{#2}\)
 
 \(\newcommand {\mathnormal }[1]{{#1}}\)
 
@@ -608,6 +618,56 @@ Index</a>
 
 \(\require {physics}\)
 
+\(\newcommand {\LWRphystrig }[2]{\ifblank {#1}{\textrm {#2}}{\textrm {#2}^{#1}}}\)
+
+\(\renewcommand {\sin }[1][]{\LWRphystrig {#1}{sin}}\)
+
+\(\renewcommand {\sinh }[1][]{\LWRphystrig {#1}{sinh}}\)
+
+\(\renewcommand {\arcsin }[1][]{\LWRphystrig {#1}{arcsin}}\)
+
+\(\renewcommand {\asin }[1][]{\LWRphystrig {#1}{asin}}\)
+
+\(\renewcommand {\cos }[1][]{\LWRphystrig {#1}{cos}}\)
+
+\(\renewcommand {\cosh }[1][]{\LWRphystrig {#1}{cosh}}\)
+
+\(\renewcommand {\arccos }[1][]{\LWRphystrig {#1}{arcos}}\)
+
+\(\renewcommand {\acos }[1][]{\LWRphystrig {#1}{acos}}\)
+
+\(\renewcommand {\tan }[1][]{\LWRphystrig {#1}{tan}}\)
+
+\(\renewcommand {\tanh }[1][]{\LWRphystrig {#1}{tanh}}\)
+
+\(\renewcommand {\arctan }[1][]{\LWRphystrig {#1}{arctan}}\)
+
+\(\renewcommand {\atan }[1][]{\LWRphystrig {#1}{atan}}\)
+
+\(\renewcommand {\csc }[1][]{\LWRphystrig {#1}{csc}}\)
+
+\(\renewcommand {\csch }[1][]{\LWRphystrig {#1}{csch}}\)
+
+\(\renewcommand {\arccsc }[1][]{\LWRphystrig {#1}{arccsc}}\)
+
+\(\renewcommand {\acsc }[1][]{\LWRphystrig {#1}{acsc}}\)
+
+\(\renewcommand {\sec }[1][]{\LWRphystrig {#1}{sec}}\)
+
+\(\renewcommand {\sech }[1][]{\LWRphystrig {#1}{sech}}\)
+
+\(\renewcommand {\arcsec }[1][]{\LWRphystrig {#1}{arcsec}}\)
+
+\(\renewcommand {\asec }[1][]{\LWRphystrig {#1}{asec}}\)
+
+\(\renewcommand {\cot }[1][]{\LWRphystrig {#1}{cot}}\)
+
+\(\renewcommand {\coth }[1][]{\LWRphystrig {#1}{coth}}\)
+
+\(\renewcommand {\arccot }[1][]{\LWRphystrig {#1}{arccot}}\)
+
+\(\renewcommand {\acot }[1][]{\LWRphystrig {#1}{acot}}\)
+
 \(\newcommand {\nicefrac }[3][]{\mathinner {{}^{#2}\!/\!_{#3}}}\)
 
 \(\newcommand {\unit }[2][]{#1 \mathinner {#2}}\)
@@ -638,10 +698,11 @@ Index</a>
 
 </div>
 
-<p>
-<!--................................-->
-<h3 id="autosec-355"><span class="sectionnumber">6&#x2003;</span>Conclusion</h3>
-<a id="hm-autopage-355"></a>
+<!--
+...... chapter Conclusion ......
+-->
+<h3 id="autosec-358"><span class="sectionnumber">6&#x2003;</span>Conclusion</h3>
+<a id="hm-autopage-358"></a>
 <a id="hm-autofile-6"></a>
 
 <p>
@@ -654,18 +715,20 @@ the lagrangian and hamiltonian point of view and, last but not least, semiclassi
 The topic is vast, interesting and very actively developed. I hope the selection made for this course has challenged you, that it will help you in the rest of your career and that it did show in a new light some of the remarkable and beautiful aspects of
 classical mechanics.
 </p>
-<!--................................-->
-<h3 id="autosec-356">Bibliography</h3>
-<a id="hm-autopage-356"></a>
+<!--
+...... chapter Bibliography ......
+-->
+<h3 id="autosec-359">Bibliography</h3>
+<a id="hm-autopage-359"></a>
 
 
-<ul style="list-style-type:none">
+<ul class="list" style="list-style-type:none">
 
 
 <li>
 <p>
-[AKN06] <a id="LWR-ht-cite.0@book:arnoldcelestial"></a>Vladimir I. Arnold, Valery V. Kozlov, and Anatoly I. Neishtadt. <em>Mathematical Aspects of Classical and Celestial Mechanics</em>. 3rd edition. Vol.&nbsp;3. Encyclopaedia of
-Mathematical Sciences. Springer-Verlag, Berlin, Heidelberg, 2006. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-3-540-48926-9" target="_blank" >10.1007/978-3-540-48926-9</a>.
+<span class="listmarker">[AKN06]</span> <a id="LWR-ht-cite.0@book:arnoldcelestial"></a>Vladimir I. Arnold, Valery V. Kozlov, and Anatoly I. Neishtadt. <em>Mathematical Aspects of Classical and Celestial Mechanics</em>. 3rd edition.
+Vol.&nbsp;3. Encyclopaedia of Mathematical Sciences. Springer-Verlag, Berlin, Heidelberg, 2006. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-3-540-48926-9" target="_blank" >10.1007/978-3-540-48926-9</a>.
 </p>
 
 
@@ -674,9 +737,9 @@ Mathematical Sciences. Springer-Verlag, Berlin, Heidelberg, 2006. <span class="t
 
 
 <p>
-[AMR88] <a id="LWR-ht-cite.0@book:amr"></a>Ralph Abraham, Jerrold E. Marsden, and Tudor Ratiu. <em>Manifolds, Tensor Analysis, and Applications</em>. Springer New York, 1988. <span class="textsc">doi</span>: <a
-href="https://doi.org/10.1007/978-1-4612-1029-0" target="_blank" >10.1007/978-1-4612-1029-0</a>. <span class="textsc">url</span>: <a href="https://doi.org/10.1007%2F978-1-4612-1029-0" target="_blank"
->https://doi.org/10.1007%2F978-1-4612-1029-0</a>.
+<span class="listmarker">[AMR88]</span> <a id="LWR-ht-cite.0@book:amr"></a>Ralph Abraham, Jerrold E. Marsden, and Tudor Ratiu. <em>Manifolds, Tensor Analysis, and Applications</em>. Springer New York, 1988. <span
+class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-1-4612-1029-0" target="_blank" >10.1007/978-1-4612-1029-0</a>. <span class="textsc">url</span>: <a href="https://doi.org/10.1007/978-1-4612-1029-0"
+target="_blank" >https://doi.org/10.1007/978-1-4612-1029-0</a>.
 </p>
 
 
@@ -685,8 +748,8 @@ href="https://doi.org/10.1007/978-1-4612-1029-0" target="_blank" >10.1007/978-1-
 
 
 <p>
-[Arn10] <a id="LWR-ht-cite.0@book:celletti"></a>Vladimir Igorevich Arnold. <em>Stability and Chaos in Celestial Mechanics</em>. Springer-Verlag, Berlin, Heidelberg, 2010. <span class="textsc">doi</span>: <a
-href="https://doi.org/10.1007/978-3-540-85146-2" target="_blank" >10.1007/978-3-540-85146-2</a>.
+<span class="listmarker">[Arn10]</span> <a id="LWR-ht-cite.0@book:celletti"></a>Vladimir Igorevich Arnold. <em>Stability and Chaos in Celestial Mechanics</em>. Springer-Verlag, Berlin, Heidelberg, 2010. <span
+class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-3-540-85146-2" target="_blank" >10.1007/978-3-540-85146-2</a>.
 </p>
 
 
@@ -695,8 +758,8 @@ href="https://doi.org/10.1007/978-3-540-85146-2" target="_blank" >10.1007/978-3-
 
 
 <p>
-[Arn89] <a id="LWR-ht-cite.0@book:arnold"></a>Vladimir I. Arnold. <em>Mathematical methods of classical mechanics</em>. 2nd edition. Vol.&nbsp;60. Graduate Texts in Mathematics. Springer-Verlag, New York, 1989. <span
-class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-1-4757-2063-1" target="_blank" >10.1007/978-1-4757-2063-1</a>.
+<span class="listmarker">[Arn89]</span> <a id="LWR-ht-cite.0@book:arnold"></a>Vladimir I. Arnold. <em>Mathematical methods of classical mechanics</em>. 2nd edition. Vol.&nbsp;60. Graduate Texts in Mathematics. Springer-Verlag, New
+York, 1989. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-1-4757-2063-1" target="_blank" >10.1007/978-1-4757-2063-1</a>.
 </p>
 
 
@@ -705,8 +768,8 @@ class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-1-4757-2063-1" t
 
 
 <p>
-[BGG85] <a id="LWR-ht-cite.0@Benettin1985"></a>Giancarlo Benettin, Luigi Galgani, and Antonio Giorgilli. “A proof of Nekhoroshev’s theorem for the stability times in nearly integrable Hamiltonian systems”. In: <em>Celestial Mechanics</em>
-37.1 (1985), pp. 1–25. <span class="textsc">issn</span>: 00088174. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/BF01230338" target="_blank" >10.1007/BF01230338</a>.
+<span class="listmarker">[BGG85]</span> <a id="LWR-ht-cite.0@Benettin1985"></a>Giancarlo Benettin, Luigi Galgani, and Antonio Giorgilli. “A proof of Nekhoroshev’s theorem for the stability times in nearly integrable Hamiltonian systems”.
+In: <em>Celestial Mechanics</em> 37.1 (1985), pp. 1–25. <span class="textsc">issn</span>: 00088174. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/BF01230338" target="_blank" >10.1007/BF01230338</a>.
 </p>
 
 
@@ -715,9 +778,9 @@ class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-1-4757-2063-1" t
 
 
 <p>
-[BKF95] <a id="LWR-ht-cite.0@Bolsinov_1995"></a>A V Bolsinov, V V Kozlov, and A T Fomenko. “The Maupertuis principle and geodesic flows on the sphere arising from integrable cases in the dynamics of a rigid body”. In: <em>Russian
-Mathematical Surveys</em> 50.3 (1995), pp. 473–501. <span class="textsc">doi</span>: <a href="https://doi.org/10.1070/rm1995v050n03abeh002100" target="_blank" >10.1070/rm1995v050n03abeh002100</a>. <span
-class="textsc">url</span>: <a href="https://doi.org/10.1070%2Frm1995v050n03abeh002100" target="_blank" >https://doi.org/10.1070%2Frm1995v050n03abeh002100</a>.
+<span class="listmarker">[BKF95]</span> <a id="LWR-ht-cite.0@Bolsinov_1995"></a>A V Bolsinov, V V Kozlov, and A T Fomenko. “The Maupertuis principle and geodesic flows on the sphere arising from integrable cases in the dynamics of
+a rigid body”. In: <em>Russian Mathematical Surveys</em> 50.3 (1995), pp. 473–501. <span class="textsc">doi</span>: <a href="https://doi.org/10.1070/rm1995v050n03abeh002100" target="_blank"
+>10.1070/rm1995v050n03abeh002100</a>. <span class="textsc">url</span>: <a href="https://doi.org/10.1070/rm1995v050n03abeh002100" target="_blank" >https://doi.org/10.1070/rm1995v050n03abeh002100</a>.
 </p>
 
 
@@ -726,8 +789,8 @@ class="textsc">url</span>: <a href="https://doi.org/10.1070%2Frm1995v050n03abeh0
 
 
 <p>
-[Bro04] <a id="LWR-ht-cite.0@Broer2004"></a>Henk W. Broer. “KAM theory: The legacy of Kolmogorov’s 1954 paper”. In: <em>Bulletin of the American Mathematical Society</em> 41.04 (2004), pp. 507–522. <span class="textsc">issn</span>:
-0273-0979. <span class="textsc">doi</span>: <a href="https://doi.org/10.1090/S0273-0979-04-01009-2" target="_blank" >10.1090/S0273-0979-04-01009-2</a>. <span class="textsc">url</span>: <a
+<span class="listmarker">[Bro04]</span> <a id="LWR-ht-cite.0@Broer2004"></a>Henk W. Broer. “KAM theory: The legacy of Kolmogorov’s 1954 paper”. In: <em>Bulletin of the American Mathematical Society</em> 41.04 (2004), pp. 507–522.
+<span class="textsc">issn</span>: 0273-0979. <span class="textsc">doi</span>: <a href="https://doi.org/10.1090/S0273-0979-04-01009-2" target="_blank" >10.1090/S0273-0979-04-01009-2</a>. <span class="textsc">url</span>: <a
 href="http://www.ams.org/journal-getitem?pii=S0273-0979-04-01009-2" target="_blank" >http://www.ams.org/journal-getitem?pii=S0273-0979-04-01009-2</a>.
 </p>
 
@@ -737,8 +800,8 @@ href="http://www.ams.org/journal-getitem?pii=S0273-0979-04-01009-2" target="_bla
 
 
 <p>
-[Bro09] <a id="LWR-ht-cite.0@Broer_2009"></a>Henk W. Broer. “Normal Forms in Perturbation Theory”. In: <em>Encyclopedia of Complexity and Systems Science</em>. Springer New York, 2009, pp. 6310–6329. <span
-class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-0-387-30440-3_372" target="_blank" >10.1007/978-0-387-30440-3_372</a>. <span class="textsc">url</span>: <a
+<span class="listmarker">[Bro09]</span> <a id="LWR-ht-cite.0@Broer_2009"></a>Henk W. Broer. “Normal Forms in Perturbation Theory”. In: <em>Encyclopedia of Complexity and Systems Science</em>. Springer New York, 2009,
+pp. 6310–6329. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-0-387-30440-3_372" target="_blank" >10.1007/978-0-387-30440-3_372</a>. <span class="textsc">url</span>: <a
 href="http://www.math.rug.nl/\~{}broer/pdf/nfpt.pdf" target="_blank" >http://www.math.rug.nl/\~{}broer/pdf/nfpt.pdf</a>.
 </p>
 
@@ -748,7 +811,7 @@ href="http://www.math.rug.nl/\~{}broer/pdf/nfpt.pdf" target="_blank" >http://www
 
 
 <p>
-[Bro16] <a id="LWR-ht-cite.0@book:broer"></a>H.W. Broer. <em>Near the horizon: an invitation to geometric optics</em>. Ed. by MAA. Vol.&nbsp;33. The Carus Mathematical Monographs. 2016.
+<span class="listmarker">[Bro16]</span> <a id="LWR-ht-cite.0@book:broer"></a>H.W. Broer. <em>Near the horizon: an invitation to geometric optics</em>. Ed. by MAA. Vol.&nbsp;33. The Carus Mathematical Monographs. 2016.
 </p>
 
 
@@ -757,7 +820,7 @@ href="http://www.math.rug.nl/\~{}broer/pdf/nfpt.pdf" target="_blank" >http://www
 
 
 <p>
-[BW05] <a id="LWR-ht-cite.0@lectures:baez"></a>John C. Baez and Derek K. Wise. <em>Lectures on Classical Dynamics</em>. Unpublished lecture notes. 2005. <span class="textsc">url</span>: <a
+<span class="listmarker">[BW05]</span> <a id="LWR-ht-cite.0@lectures:baez"></a>John C. Baez and Derek K. Wise. <em>Lectures on Classical Dynamics</em>. Unpublished lecture notes. 2005. <span class="textsc">url</span>: <a
 href="http://www.math.ucr.edu/home/baez/classical/texfiles/2005/book/classical_20180116.pdf" target="_blank" >http://www.math.ucr.edu/home/baez/classical/texfiles/2005/book/classical_20180116.pdf</a>.
 </p>
 
@@ -767,9 +830,9 @@ href="http://www.math.ucr.edu/home/baez/classical/texfiles/2005/book/classical_2
 
 
 <p>
-[Cel09] <a id="LWR-ht-cite.0@Celletti_2009"></a>Alessandra Celletti. “Perturbation TheoryPerturbation theory in Celestial MechanicsCelestial mechanics”. In: <em>Encyclopedia of Complexity and Systems Science</em>. Springer New York,
-2009, pp. 6673–6686. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-0-387-30440-3_397" target="_blank" >10.1007/978-0-387-30440-3_397</a>. <span class="textsc">url</span>: <a
-href="https://doi.org/10.1007%2F978-0-387-30440-3_397" target="_blank" >https://doi.org/10.1007%2F978-0-387-30440-3_397</a>.
+<span class="listmarker">[Cel09]</span> <a id="LWR-ht-cite.0@Celletti_2009"></a>Alessandra Celletti. “Perturbation TheoryPerturbation theory in Celestial MechanicsCelestial mechanics”. In: <em>Encyclopedia of Complexity and Systems
+Science</em>. Springer New York, 2009, pp. 6673–6686. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-0-387-30440-3_397" target="_blank" >10.1007/978-0-387-30440-3_397</a>. <span
+class="textsc">url</span>: <a href="https://doi.org/10.1007/978-0-387-30440-3_397" target="_blank" >https://doi.org/10.1007/978-0-387-30440-3_397</a>.
 </p>
 
 
@@ -778,8 +841,8 @@ href="https://doi.org/10.1007%2F978-0-387-30440-3_397" target="_blank" >https://
 
 
 <p>
-[Dub10] <a id="LWR-ht-cite.0@lectures:dubrovin"></a>Boris Dubrovin. <em>Appunti sulla MECCANICA ANALITICA</em>. Unpublished lecture notes (in Italian). 2010. <span class="textsc">url</span>: <a
-href="https://archive.org/details/Boris_DUBROVIN___Meccanica_Analitica" target="_blank" >https://archive.org/details/Boris_DUBROVIN___Meccanica_Analitica</a>.
+<span class="listmarker">[Dub10]</span> <a id="LWR-ht-cite.0@lectures:dubrovin"></a>Boris Dubrovin. <em>Appunti sulla MECCANICA ANALITICA</em>. Unpublished lecture notes (in Italian). 2010. <span
+class="textsc">url</span>: <a href="https://archive.org/details/Boris_DUBROVIN___Meccanica_Analitica" target="_blank" >https://archive.org/details/Boris_DUBROVIN___Meccanica_Analitica</a>.
 </p>
 
 
@@ -788,8 +851,8 @@ href="https://archive.org/details/Boris_DUBROVIN___Meccanica_Analitica" target="
 
 
 <p>
-[Eur24] <a id="LWR-ht-cite.0@elliptic"></a>European Mathematical Society. “Elliptic Integral”. In: <em>Encyclopedia of Mathematics</em>. EMS Press, 2024. <span class="textsc">url</span>: <a
-href="http://encyclopediaofmath.org/index.php?title=Elliptic_integral&oldid=46813" target="_blank" >http://encyclopediaofmath.org/index.php?title=Elliptic_integral&oldid=46813</a>.
+<span class="listmarker">[Eur24]</span> <a id="LWR-ht-cite.0@elliptic"></a>European Mathematical Society. “Elliptic Integral”. In: <em>Encyclopedia of Mathematics</em>. EMS Press, 2024. <span class="textsc">url</span>: <a
+href="http://encyclopediaofmath.org/index.php?title=Elliptic_integral&amp;oldid=46813" target="_blank" >http://encyclopediaofmath.org/index.php?title=Elliptic_integral&amp;oldid=46813</a>.
 </p>
 
 
@@ -798,7 +861,8 @@ href="http://encyclopediaofmath.org/index.php?title=Elliptic_integral&oldid=4681
 
 
 <p>
-[GF00] <a id="LWR-ht-cite.0@book:gelfand"></a>I.M. Gelfand and S.V. Fomin. <em>Calculus of Variations</em>. Dover Books on Mathematics. Dover Publications, New York, 2000. <span class="textsc">isbn</span>: 9780486414485.
+<span class="listmarker">[GF00]</span> <a id="LWR-ht-cite.0@book:gelfand"></a>I.M. Gelfand and S.V. Fomin. <em>Calculus of Variations</em>. Dover Books on Mathematics. Dover Publications, New York, 2000. <span
+class="textsc">isbn</span>: 9780486414485.
 </p>
 
 
@@ -807,7 +871,7 @@ href="http://encyclopediaofmath.org/index.php?title=Elliptic_integral&oldid=4681
 
 
 <p>
-[GPS13] <a id="LWR-ht-cite.0@goldstein2013classical"></a>H. Goldstein, C.P. Poole, and J. Safko. <em>Classical Mechanics</em>. Pearson, 2013. <span class="textsc">isbn</span>: 9781292026558.
+<span class="listmarker">[GPS13]</span> <a id="LWR-ht-cite.0@goldstein2013classical"></a>H. Goldstein, C.P. Poole, and J. Safko. <em>Classical Mechanics</em>. Pearson, 2013. <span class="textsc">isbn</span>: 9781292026558.
 </p>
 
 
@@ -816,8 +880,8 @@ href="http://encyclopediaofmath.org/index.php?title=Elliptic_integral&oldid=4681
 
 
 <p>
-[Guz15] <a id="LWR-ht-cite.0@Guzzo2015"></a>M. Guzzo. “The Nekhoroshev theorem and long-term stabilities in the solar system”. In: <em>Serbian Astronomical Journal</em> 1.190 (2015), pp. 1–10. <span class="textsc">issn</span>:
-1450698X. <span class="textsc">doi</span>: <a href="https://doi.org/10.2298/SAJ1590001G" target="_blank" >10.2298/SAJ1590001G</a>.
+<span class="listmarker">[Guz15]</span> <a id="LWR-ht-cite.0@Guzzo2015"></a>M. Guzzo. “The Nekhoroshev theorem and long-term stabilities in the solar system”. In: <em>Serbian Astronomical Journal</em> 1.190 (2015), pp. 1–10. <span
+class="textsc">issn</span>: 1450698X. <span class="textsc">doi</span>: <a href="https://doi.org/10.2298/SAJ1590001G" target="_blank" >10.2298/SAJ1590001G</a>.
 </p>
 
 
@@ -826,8 +890,8 @@ href="http://encyclopediaofmath.org/index.php?title=Elliptic_integral&oldid=4681
 
 
 <p>
-[J.M13] <a id="LWR-ht-cite.0@book:lee"></a>Lee J.M. <em>Introduction to Smooth Manifolds</em>. Vol.&nbsp;218. Graduate Texts in Mathematics. Springer, New York, 2013. <span class="textsc">doi</span>: <a
-href="https://doi.org/10.1007/978-1-4419-9982-5" target="_blank" >10.1007/978-1-4419-9982-5</a>.
+<span class="listmarker">[J.M13]</span> <a id="LWR-ht-cite.0@book:lee"></a>Lee J.M. <em>Introduction to Smooth Manifolds</em>. Vol.&nbsp;218. Graduate Texts in Mathematics. Springer, New York, 2013. <span
+class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-1-4419-9982-5" target="_blank" >10.1007/978-1-4419-9982-5</a>.
 </p>
 
 
@@ -836,8 +900,8 @@ href="https://doi.org/10.1007/978-1-4419-9982-5" target="_blank" >10.1007/978-1-
 
 
 <p>
-[Kna18] <a id="LWR-ht-cite.0@book:knauf"></a>Andreas Knauf. <em>Mathematical physics: classical mechanics</em>. Vol.&nbsp;109. UNITEXT. Springer, New York, 2018. <span class="textsc">doi</span>: <a
-href="https://doi.org/10.1007/978-3-662-55774-7" target="_blank" >10.1007/978-3-662-55774-7</a>.
+<span class="listmarker">[Kna18]</span> <a id="LWR-ht-cite.0@book:knauf"></a>Andreas Knauf. <em>Mathematical physics: classical mechanics</em>. Vol.&nbsp;109. UNITEXT. Springer, New York, 2018. <span
+class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-3-662-55774-7" target="_blank" >10.1007/978-3-662-55774-7</a>.
 </p>
 
 
@@ -846,7 +910,8 @@ href="https://doi.org/10.1007/978-3-662-55774-7" target="_blank" >10.1007/978-3-
 
 
 <p>
-[Lan+76] <a id="LWR-ht-cite.0@landau1976mechanics"></a>L.D. Landau et al. <em>Mechanics: Volume 1</em>. Butterworth-Heinemann. Elsevier Science, 1976. <span class="textsc">isbn</span>: 9780750628969.
+<span class="listmarker">[Lan+76]</span> <a id="LWR-ht-cite.0@landau1976mechanics"></a>L.D. Landau et al. <em>Mechanics: Volume 1</em>. Butterworth-Heinemann. Elsevier Science, 1976. <span class="textsc">isbn</span>:
+9780750628969.
 </p>
 
 
@@ -855,8 +920,8 @@ href="https://doi.org/10.1007/978-3-662-55774-7" target="_blank" >10.1007/978-3-
 
 
 <p>
-[Lap51] <a id="LWR-ht-cite.0@book:laplace"></a>Pierre Simon Laplace. <em>A Philosophical Essay on Probabilities</em>. Ed. by New York Dover Publications. translated into English from the original French 6th ed. by Truscott, F.W. and
-Emory, F.L. 1951.
+<span class="listmarker">[Lap51]</span> <a id="LWR-ht-cite.0@book:laplace"></a>Pierre Simon Laplace. <em>A Philosophical Essay on Probabilities</em>. Ed. by New York Dover Publications. translated into English from the original French
+6th ed. by Truscott, F.W. and Emory, F.L. 1951.
 </p>
 
 
@@ -865,7 +930,8 @@ Emory, F.L. 1951.
 
 
 <p>
-[LL76] <a id="LWR-ht-cite.0@book:ll"></a>L.D. Landau and E.M. Lifshitz. <em>Mechanics: Volume 1</em>. Butterworth-Heinemann. Elsevier Science, 1976. <span class="textsc">isbn</span>: 9780750628969.
+<span class="listmarker">[LL76]</span> <a id="LWR-ht-cite.0@book:ll"></a>L.D. Landau and E.M. Lifshitz. <em>Mechanics: Volume 1</em>. Butterworth-Heinemann. Elsevier Science, 1976. <span class="textsc">isbn</span>:
+9780750628969.
 </p>
 
 
@@ -874,7 +940,7 @@ Emory, F.L. 1951.
 
 
 <p>
-[Low12] <a id="LWR-ht-cite.0@book:lowenstein"></a>John H. Lowenstein. <em>Essentials of Hamiltonian Dynamics</em>. Cambridge University Press, 2012. <span class="textsc">doi</span>: <a
+<span class="listmarker">[Low12]</span> <a id="LWR-ht-cite.0@book:lowenstein"></a>John H. Lowenstein. <em>Essentials of Hamiltonian Dynamics</em>. Cambridge University Press, 2012. <span class="textsc">doi</span>: <a
 href="https://doi.org/10.1017/CBO9780511793721" target="_blank" >10.1017/CBO9780511793721</a>.
 </p>
 
@@ -884,8 +950,8 @@ href="https://doi.org/10.1017/CBO9780511793721" target="_blank" >10.1017/CBO9780
 
 
 <p>
-[MR11] <a id="LWR-ht-cite.0@zbMATH05911037"></a>Jaume Masoliver and Ana Ros. “Integrability and chaos: the classical uncertainty.” English. In: <em>Eur. J. Phys.</em> 32.2 (2011), pp. 431–458. <span class="textsc">issn</span>:
-0143-0807. <span class="textsc">url</span>: <a href="https://www-e.ovgu.de/mertens/teaching/seminar/themen/ejp_integrability_chaos.pdf" target="_blank"
+<span class="listmarker">[MR11]</span> <a id="LWR-ht-cite.0@zbMATH05911037"></a>Jaume Masoliver and Ana Ros. “Integrability and chaos: the classical uncertainty.” English. In: <em>Eur. J. Phys.</em> 32.2 (2011), pp. 431–458. <span
+class="textsc">issn</span>: 0143-0807. <span class="textsc">url</span>: <a href="https://www-e.ovgu.de/mertens/teaching/seminar/themen/ejp_integrability_chaos.pdf" target="_blank"
 >https://www-e.ovgu.de/mertens/teaching/seminar/themen/ejp_integrability_chaos.pdf</a>.
 </p>
 
@@ -895,8 +961,8 @@ href="https://doi.org/10.1017/CBO9780511793721" target="_blank" >10.1017/CBO9780
 
 
 <p>
-[MR99] <a id="LWR-ht-cite.0@book:marsdenratiu"></a>Jerold E. Marsden and Tudor S. Ratiu. <em>Introduction to Mechanics and Symmetry</em>. 2nd. Vol.&nbsp;17. Texts in Applied Mathematics. Springer, New York, 1999. <span
-class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-0-387-21792-5" target="_blank" >10.1007/978-0-387-21792-5</a>.
+<span class="listmarker">[MR99]</span> <a id="LWR-ht-cite.0@book:marsdenratiu"></a>Jerold E. Marsden and Tudor S. Ratiu. <em>Introduction to Mechanics and Symmetry</em>. 2nd. Vol.&nbsp;17. Texts in Applied Mathematics. Springer,
+New York, 1999. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-0-387-21792-5" target="_blank" >10.1007/978-0-387-21792-5</a>.
 </p>
 
 
@@ -905,9 +971,8 @@ class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-0-387-21792-5" t
 
 
 <p>
-[P0̈1] <a id="LWR-ht-cite.0@poschel2001"></a>Jürgen Pöschel. “A lecture on the classical KAM theorem.” In: <em>Smooth ergodic theory and its applications. Proceedings of the AMS summer research institute, Seattle, WA, USA, July 26–August
-13, 1999</em>. Providence, RI: American Mathematical Society (AMS), 2001, pp. 707–732. <span class="textsc">isbn</span>: 0-8218-2682-4/hbk. <span class="textsc">doi</span>: <a href="https://doi.org/10.1090/pspum/069"
-target="_blank" >10.1090/pspum/069</a>. <span class="textsc">url</span>: <a href="http://www.poschel.de/pbl/kam-1.pdf" target="_blank" >http://www.poschel.de/pbl/kam-1.pdf</a>.
+<span class="listmarker">[New46]</span> <a id="LWR-ht-cite.0@book:newton"></a>Isaac Newton. <em>The Mathematical Principles of Natural Philosophy</em>. Translated by A. Motte, revised and corrected by N.W. Chittenden. Available on
+<a href="https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)" target="_blank" >Wikisource</a>. Adee, New York, 1846.
 </p>
 
 
@@ -916,9 +981,9 @@ target="_blank" >10.1090/pspum/069</a>. <span class="textsc">url</span>: <a href
 
 
 <p>
-[P9̈3] <a id="LWR-ht-cite.0@Poschel1993"></a>Jürgen Pöschel. “Nekhoroshev estimates for quasi-convex hamiltonian systems”. In: <em>Mathematische Zeitschrift</em> 213.1 (1993), pp. 187–216. <span class="textsc">issn</span>: 0025-5874.
-<span class="textsc">doi</span>: <a href="https://doi.org/10.1007/BF03025718" target="_blank" >10.1007/BF03025718</a>. <span class="textsc">url</span>: <a href="http://link.springer.com/10.1007/BF03025718"
-target="_blank" >http://link.springer.com/10.1007/BF03025718</a>.
+<span class="listmarker">[P0̈1]</span> <a id="LWR-ht-cite.0@poschel2001"></a>Jürgen Pöschel. “A lecture on the classical KAM theorem.” In: <em>Smooth ergodic theory and its applications. Proceedings of the AMS summer research institute,
+Seattle, WA, USA, July 26–August 13, 1999</em>. Providence, RI: American Mathematical Society (AMS), 2001, pp. 707–732. <span class="textsc">isbn</span>: 0-8218-2682-4/hbk. <span class="textsc">doi</span>: <a
+href="https://doi.org/10.1090/pspum/069" target="_blank" >10.1090/pspum/069</a>. <span class="textsc">url</span>: <a href="http://www.poschel.de/pbl/kam-1.pdf" target="_blank" >http://www.poschel.de/pbl/kam-1.pdf</a>.
 </p>
 
 
@@ -927,8 +992,9 @@ target="_blank" >http://link.springer.com/10.1007/BF03025718</a>.
 
 
 <p>
-[Sch19] <a id="LWR-ht-cite.0@schwichtenberg2019no"></a>J. Schwichtenberg. <em>No-Nonsense Classical Mechanics: A Student-Friendly Introduction</em>. No-Nonsense Books, 2019. <span class="textsc">url</span>: <a
-href="https://nononsensebooks.com/cm/" target="_blank" >https://nononsensebooks.com/cm/</a>.
+<span class="listmarker">[P9̈3]</span> <a id="LWR-ht-cite.0@Poschel1993"></a>Jürgen Pöschel. “Nekhoroshev estimates for quasi-convex hamiltonian systems”. In: <em>Mathematische Zeitschrift</em> 213.1 (1993), pp. 187–216. <span
+class="textsc">issn</span>: 0025-5874. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/BF03025718" target="_blank" >10.1007/BF03025718</a>. <span class="textsc">url</span>: <a
+href="http://link.springer.com/10.1007/BF03025718" target="_blank" >http://link.springer.com/10.1007/BF03025718</a>.
 </p>
 
 
@@ -937,8 +1003,8 @@ href="https://nononsensebooks.com/cm/" target="_blank" >https://nononsensebooks.
 
 
 <p>
-[Ser20] <a id="LWR-ht-cite.0@lectures:aom:seri"></a>Marcello Seri. <em>Analysis on Manifolds</em>. Unpublished lecture notes, version 0.10. 2020. <span class="textsc">url</span>: <a href="https://github.com/mseri/AoM/releases"
-target="_blank" >https://github.com/mseri/AoM/releases</a>.
+<span class="listmarker">[Sch19]</span> <a id="LWR-ht-cite.0@schwichtenberg2019no"></a>J. Schwichtenberg. <em>No-Nonsense Classical Mechanics: A Student-Friendly Introduction</em>. No-Nonsense Books, 2019. <span
+class="textsc">url</span>: <a href="https://nononsensebooks.com/cm/" target="_blank" >https://nononsensebooks.com/cm/</a>.
 </p>
 
 
@@ -947,8 +1013,18 @@ target="_blank" >https://github.com/mseri/AoM/releases</a>.
 
 
 <p>
-[Sil08] <a id="LWR-ht-cite.0@book:dasilva"></a>Ana Cannas da Silva. <em>Lectures on Symplectic Geometry</em>. Ed. by Heidelberg Springer-Verlag Berlin. Vol.&nbsp;1764. Lecture Notes in Mathematics. 2008. <span
-class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-3-540-45330-7" target="_blank" >10.1007/978-3-540-45330-7</a>. <span class="textsc">url</span>: <a
+<span class="listmarker">[Ser20]</span> <a id="LWR-ht-cite.0@lectures:aom:seri"></a>Marcello Seri. <em>Analysis on Manifolds</em>. Unpublished lecture notes, version 0.10. 2020. <span class="textsc">url</span>: <a
+href="https://github.com/mseri/AoM/releases" target="_blank" >https://github.com/mseri/AoM/releases</a>.
+</p>
+
+
+</li>
+<li>
+
+
+<p>
+<span class="listmarker">[Sil08]</span> <a id="LWR-ht-cite.0@book:dasilva"></a>Ana Cannas da Silva. <em>Lectures on Symplectic Geometry</em>. Ed. by Heidelberg Springer-Verlag Berlin. Vol.&nbsp;1764. Lecture Notes in Mathematics.
+2008. <span class="textsc">doi</span>: <a href="https://doi.org/10.1007/978-3-540-45330-7" target="_blank" >10.1007/978-3-540-45330-7</a>. <span class="textsc">url</span>: <a
 href="https://people.math.ethz.ch/~acannas/Papers/lsg.pdf" target="_blank" >https://people.math.ethz.ch/~acannas/Papers/lsg.pdf</a>.
 </p>
 
@@ -958,8 +1034,9 @@ href="https://people.math.ethz.ch/~acannas/Papers/lsg.pdf" target="_blank" >http
 
 
 <p>
-[SW15] <a id="LWR-ht-cite.0@book:sicm"></a>Gerald J. Sussman and Jack Wisdom. <em>Structure and Interpretation of Classical Mechanics</em>. Ed. by MIT Press. 2015. <span class="textsc">url</span>: <a
-href="https://mitpress.mit.edu/books/structure-and-interpretation-classical-mechanics-second-edition" target="_blank" >https://mitpress.mit.edu/books/structure-and-interpretation-classical-mechanics-second-edition</a>.
+<span class="listmarker">[SW15]</span> <a id="LWR-ht-cite.0@book:sicm"></a>Gerald J. Sussman and Jack Wisdom. <em>Structure and Interpretation of Classical Mechanics</em>. Ed. by MIT Press. 2015. <span
+class="textsc">url</span>: <a href="https://mitpress.mit.edu/books/structure-and-interpretation-classical-mechanics-second-edition" target="_blank"
+>https://mitpress.mit.edu/books/structure-and-interpretation-classical-mechanics-second-edition</a>.
 </p>
 
 
@@ -968,21 +1045,383 @@ href="https://mitpress.mit.edu/books/structure-and-interpretation-classical-mech
 
 
 <p>
-[Ton05] <a id="LWR-ht-cite.0@lectures:tong"></a>David Tong. <em>Classical Dynamics</em>. Unbpublished lecture notes. 2005. <span class="textsc">url</span>: <a href="http://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf"
-target="_blank" >http://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>.
+<span class="listmarker">[Ton05]</span> <a id="LWR-ht-cite.0@lectures:tong"></a>David Tong. <em>Classical Dynamics</em>. Unbpublished lecture notes. 2005. <span class="textsc">url</span>: <a
+href="http://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf" target="_blank" >http://www.damtp.cam.ac.uk/user/tong/dynamics/clas.pdf</a>.
 </p>
 </li>
 </ul>
+<!--
+...... chapter Index ......
+-->
+<h3 id="autosec-360">Index</h3>
+<a id="hm-autopage-360"></a>
+
+
+<p>
+<b>Symbols</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>(first) integral, section&nbsp;<a href="chapter-1.html#LWRindex-63">1.3.2</a>
+</p>
+
+<p>
+<b>A</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>acceleration, section&nbsp;<a href="chapter-1.html#LWRindex-4">1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>action, section&nbsp;<a href="chapter-1.html#LWRindex-27">1.2</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>critical point, section&nbsp;<a href="chapter-1.html#LWRindex-34">1.2</a>
+</p>
+
+<p>
+<b>B</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>Banach spaces, section&nbsp;<a href="chapter-1.html#LWRindex-30">1.2</a>
+</p>
+
+<p>
+<b>C</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>configuration, section&nbsp;<a href="chapter-1.html#LWRindex-17">1.1.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>space, section&nbsp;<a href="chapter-1.html#LWRindex-18">1.1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>conserved quantity, section&nbsp;<a href="chapter-1.html#LWRindex-65">1.3.2</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>constant of motion, section&nbsp;<a href="chapter-1.html#LWRindex-64">1.3.2</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>coordinate system
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>inertial, section&nbsp;<a href="chapter-1.html#LWRindex-40">1.2.1</a>
+</p>
+
+<p>
+<b>D</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>degrees of freedom, section&nbsp;<a href="chapter-1.html#LWRindex-20">1.1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>diffemorphic, example&nbsp;<a href="chapter-1.html#LWRindex-19">1.3</a>
+</p>
+
+<p>
+<b>E</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>Einstein’s convention, section&nbsp;<a href="chapter-1.html#LWRindex-37">1.2</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>elliptic integrals, example&nbsp;<a href="chapter-1.html#LWRindex-13">1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>energy, section&nbsp;<a href="chapter-1.html#LWRindex-59">1.3.1</a>, theorem&nbsp;<a href="chapter-1.html#LWRindex-66">1.7</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>conservation (1d), section&nbsp;<a href="chapter-1.html#LWRindex-60">1.3.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>kinetic, section&nbsp;<a href="chapter-1.html#LWRindex-47">1.2.1</a>, section&nbsp;<a href="chapter-1.html#LWRindex-51">1.2.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>potential, section&nbsp;<a href="chapter-1.html#LWRindex-46">1.2.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>energy level, section&nbsp;<a href="chapter-1.html#LWRindex-68">1.3.3</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>equations of motion, section&nbsp;<a href="chapter-1.html#LWRindex-25">1.1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>equilibrium, section&nbsp;<a href="chapter-1.html#LWRindex-62">1.3.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>Euler-Lagrange equations, theorem&nbsp;<a href="chapter-1.html#LWRindex-35">1.1</a>
+</p>
+
+<p>
+<b>F</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>force, section&nbsp;<a href="chapter-1.html#LWRindex-49">1.2.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>conservative, section&nbsp;<a href="chapter-1.html#LWRindex-53">1.2.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>frames of reference, section&nbsp;<a href="chapter-1.html#LWRindex-7">1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>Frechet
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>derivative, section&nbsp;<a href="chapter-1.html#LWRindex-32">1.2</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>differentiable, section&nbsp;<a href="chapter-1.html#LWRindex-31">1.2</a>
+</p>
+
+<p>
+<b>G</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>galilean transformation, section&nbsp;<a href="chapter-1.html#LWRindex-41">1.2.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>gauge transformation, example&nbsp;<a href="chapter-1.html#LWRindex-57">1.7</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>generalized
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>coordinates, section&nbsp;<a href="chapter-1.html#LWRindex-21">1.1.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>velocities, section&nbsp;<a href="chapter-1.html#LWRindex-22">1.1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>gravitational constant, example&nbsp;<a href="chapter-1.html#LWRindex-15">1.2</a>
+</p>
+
+<p>
+<b>H</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>Hamilton’s principle, section&nbsp;<a href="chapter-1.html#LWRindex-29">1.2</a>
+</p>
+
+<p>
+<b>I</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>inertia, section&nbsp;<a href="chapter-1.html#LWRindex-5">1.1</a>
+</p>
+
+<p>
+<b>L</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>lagrangian, section&nbsp;<a href="chapter-1.html#LWRindex-26">1.2</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>free, section&nbsp;<a href="chapter-1.html#LWRindex-43">1.2.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>interactions, section&nbsp;<a href="chapter-1.html#LWRindex-44">1.2.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>natural, section&nbsp;<a href="chapter-1.html#LWRindex-45">1.2.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>non-degenerate, theorem&nbsp;<a href="chapter-1.html#LWRindex-36">1.2</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>nonuniqueness, remark&nbsp;<a href="chapter-1.html#LWRindex-38">1.4</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>Lorentz force, ??&nbsp;1.2
+</p>
+
+<p>
+<b>M</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>magentic
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>vector potential, example&nbsp;<a href="chapter-1.html#LWRindex-55">1.7</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>magnetic
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>field, example&nbsp;<a href="chapter-1.html#LWRindex-54">1.7</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>momentum, example&nbsp;<a href="chapter-1.html#LWRindex-67">1.9</a>
+</p>
+
+<p>
+<b>N</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>Newton
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>first law, theorem&nbsp;<a href="chapter-1.html#LWRindex-42">1.4</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>principle of determinacy, section&nbsp;<a href="chapter-1.html#LWRindex-24">1.1.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>second law, section&nbsp;<a href="chapter-1.html#LWRindex-6">1.1</a>, theorem&nbsp;<a href="chapter-1.html#LWRindex-48">1.5</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>third law, ??&nbsp;1.1
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>universal gravitation, example&nbsp;<a href="chapter-1.html#LWRindex-14">1.2</a>
+</p>
+
+<p>
+<b>P</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>pendulum, example&nbsp;<a href="chapter-1.html#LWRindex-9">1.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>ideal, example&nbsp;<a href="chapter-1.html#LWRindex-12">1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>phase curve, section&nbsp;<a href="chapter-1.html#LWRindex-61">1.3.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>point particle, section&nbsp;<a href="chapter-1.html#LWRindex-1">1.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>system, section&nbsp;<a href="chapter-1.html#LWRindex-16">1.1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>position, section&nbsp;<a href="chapter-1.html#LWRindex-2">1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>principle of additivity, section&nbsp;<a href="chapter-1.html#LWRindex-39">1.2</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>principle of least action, section&nbsp;<a href="chapter-1.html#LWRindex-28">1.2</a>
+</p>
+
+<p>
+<b>S</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>spring, example&nbsp;<a href="chapter-1.html#LWRindex-8">1.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>constant, example&nbsp;<a href="chapter-1.html#LWRindex-11">1.1</a>
+</p>
+
+<p>
+<span class="indexsubitem"><!----></span>Hooke’s law, example&nbsp;<a href="chapter-1.html#LWRindex-10">1.1</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>state space, section&nbsp;<a href="chapter-1.html#LWRindex-23">1.1.1</a>
+</p>
+
+<p>
+<b>T</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>trajectories, section&nbsp;<a href="chapter-1.html#LWRindex-58">1.3.1</a>
+</p>
+
+<p>
+<b>V</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>variation, item&nbsp;<a href="chapter-1.html#LWRindex-33">5</a>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>velocity, section&nbsp;<a href="chapter-1.html#LWRindex-3">1.1</a>
+</p>
+
+<p>
+<b>W</b>
+</p>
+
+<p>
+<span class="indexitem"><!----></span>work done by a force, section&nbsp;<a href="chapter-1.html#LWRindex-52">1.2.1</a>
+</p>
+
 <a id="hm-autofile-last"></a>
 </section>
 
 </main>
 
-</div>
-
 
 <nav class="botnavigation"><a href="index.html" class="linkhome" >
 Home</a></nav>
 
+</div><!-- grid -->
 </body>
 </html>
