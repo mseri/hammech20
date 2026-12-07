@@ -1,129 +1,33 @@
+name: Build lecture notes
 on: [push]
 
 jobs:
-  create_draft_release:
+  build:
     runs-on: ubuntu-latest
-
-    outputs:
-      id: ${{ steps.create_draft_release.outputs.id }}
-
+    permissions:
+      contents: write
     steps:
-      - name: Create draft release on tags
-        id: create_draft_release
-        if: ${{ startsWith(github.ref, 'refs/tags/') }}
-        uses: actions/create-release@v1.1.4
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ github.ref }}
-          release_name: ${{ github.ref }}
-          draft: true
-          prerelease: false
+      - uses: actions/checkout@v7
 
-  latex-job:
-    needs: create_draft_release
-    runs-on: ubuntu-latest
-
-    name: Compile And Upload PDF
-
-    steps:
-      - name: checkout
-        uses: actions/checkout@v2
-
-      - name: set git user
+      - name: Install build dependencies
         run: |
-          git config --global user.name github-actions
-          git config --global user.email github-actions-bot@users.noreply.github.com
-
-      - name: define env
-        run: |
-          echo "GITHUB_TAG=$(git describe --always --tags)" >> $GITHUB_ENV
-          echo "BUILD_DATE=$(date +'%Y_%m_%d')" >> $GITHUB_ENV
-
-      - name: prepare env
-        run: |
-          sudo apt update
-          sudo apt install fonts-opendyslexic fonts-texgyre texlive-bibtex-extra texlive-luatex texlive-xetex texlive-latex-recommended texlive-latex-base texlive-latex-extra texlive-fonts-extra texlive-science poppler-utils
+          sudo apt-get update
+          sudo apt-get install -y fonts-opendyslexic fonts-texgyre texlive-bibtex-extra texlive-luatex texlive-latex-extra texlive-fonts-extra texlive-science texlive-extra-utils poppler-utils ghostscript
           sudo rm -rf /usr/share/fonts/woff/opendyslexic
           sudo fc-cache
 
-      - name: show Open* fonts
-        run: fc-list :outline -f "%{family}\n" | grep Open
+      - run: make pdf pdf-od site
 
-      - name: compile
-        run: |
-          xelatex -interaction=nonstopmode hm.tex || true
-          bibtex hm
-          makeindex hm
-          xelatex -interaction=nonstopmode hm.tex || true
-          xelatex -interaction=nonstopmode hm.tex
-
-      - name: rename tg
-        run: |
-          mkdir assets
-          mv hm.pdf assets/hm-tg.pdf
-
-      # - name: upload PDF
-      #   if: ${{ success() }}
-      #   uses: actions/upload-artifact@v2
-      #   with:
-      #     path: assets/hm-tg.pdf
-      #     name: hm-tg-${{ env.BUILD_DATE }}-${{ env.GITHUB_TAG }}.pdf
-      #     if-no-files-found: error
-
-      - name: use OpenDyslxic
-        run: git apply ci0.patch
-
-      - name: compile again
-        run: |
-          xelatex -interaction=nonstopmode hm.tex || true
-          bibtex hm
-          makeindex hm
-          xelatex -interaction=nonstopmode hm.tex || true
-          xelatex -interaction=nonstopmode hm.tex
-
-      - name: rename od
-        run: mv hm.pdf assets/hm-od.pdf
-
-      # - name: upload PDF
-      #   if: ${{ success() }}
-      #   uses: actions/upload-artifact@v2
-      #   with:
-      #     path: assets/hm-tg.pdf
-      #     name: hm-tg-${{ env.BUILD_DATE }}-${{ env.GITHUB_TAG }}.pdf
-      #     if-no-files-found: error
-
-      - name: upload assets
-        if: ${{ success() && startsWith(github.ref, 'refs/tags/') }}
-        id: upload-release-assets
-        uses: dwenegar/upload-release-assets@v1
+      - name: Create draft release with both PDFs
+        if: startsWith(github.ref, 'refs/tags/')
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --notes "" build/assets/hm-{tg,od}.pdf
+
+      - name: Publish site
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          release_id: ${{ needs.create_draft_release.outputs.id }}
-          assets_path: assets/
-
-      - name: remove font customization for html version
-        run: git apply ci1.patch
-
-      - name: compile html
-        run: |
-          lwarpmk pdftosvg images/*.pdf
-          lwarpmk html
-          lwarpmk limages
-          bibtex hm_html
-          lwarpmk printindex
-          lwarpmk html1
-
-      - name: prepare for deployment
-        run: |
-          mkdir public
-          mv hm-images/ images/ chapter*.html index.html *.css public/
-
-      - name: deploy release
-        if: ${{ success() && startsWith(github.ref, 'refs/tags/') }}
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          personal_token: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ github.token }}
           publish_branch: master
-          publish_dir: ./public
+          publish_dir: ./build/public
