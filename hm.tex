@@ -50,6 +50,7 @@ makeindex
 \usepackage{units}
 
 \usepackage{tikz}
+\usetikzlibrary{calc}
 \tikzset{every picture/.style={ampersand replacement=\&}}
 \usepackage{pgfplots}
 \usepackage{tikz-3dplot}
@@ -847,7 +848,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       T(t_1) - T(t_0) = \int_{t_0}^{t_1} \left\langle\dot{\vb*{x}}(t), \vb*{F}(\vb*{x}(t))\right\rangle\; \dd t = \int_{\vb*{x}_0}^{\vb*{x}_1} \left\langle\vb*{F}(\vb*{x}), \dd{\vb*{x}}\right\rangle,
     \end{equation}
     where $\vb*{x}_i := \vb*{x}(t_i)$.
-    This is equivalent to say that the change of kinetic energy is equal to the \emph{work}\index{work done by a force} done by the force, i.e., the integral of $\vb*{F}$ along the curve $\vb*{x}(t)|_{t\in[t_0, t_1]}$. The name comes from the fact that, physically, you can think of $F(\vb*{x}) \cdot \dd{\vb*{x}}$ as the infinitesimal contribution of the vector field to the acceleration.
+    This is equivalent to say that the change of kinetic energy is equal to the \emph{work}\index{work done by a force} done by the force, i.e., the integral of $\vb*{F}$ along the curve $\vb*{x}(t)|_{t\in[t_0, t_1]}$. The name comes from the fact that, physically, you can think of $\langle\vb*{F}(\vb*{x}), \dd{\vb*{x}}\rangle$ as the infinitesimal contribution of the vector field to the change of kinetic energy.
 
     \begin{remark}
       For $N=1$, Stokes' theorem implies that the integral above is independent of the path between $\vb*{x}_0 = \vb*{x}(t_0)$ and $\vb*{x}_1 = \vb*{x}(t_1)$ if and only if $\curl \vb*{F} = 0$, which in turn is true if and only if there exists a function $U:\mathbb{R}^3\to\mathbb{R}$ such that $\vb*{F} = -\frac{\partial U}{\partial \vb*{x}}$.
@@ -862,11 +863,11 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       Often in physics, the kinetic energy is instead defined as \emph{the work required to bring the mass from rest to some speed~$\dot{\vb{x}}$}.
       One can then perform the computation above backwards
       \begin{align}
-        \int_{x_0}^{x^1} \left\langle\vb*{F}(\vb*{x}), \dd{\vb*{x}}\right\rangle
+        \int_{\vb*{x}_0}^{\vb*{x}_1} \left\langle\vb*{F}(\vb*{x}), \dd{\vb*{x}}\right\rangle
         &= \int_{t_0}^{t_1} \left\langle\dot{\vb*{x}}(t), \vb*{F}(\vb*{x}(t))\right\rangle\; \dd t \\
         &= \int_{t_0}^{t_1} m \langle\dot{\vb*{x}}(t), \ddot{\vb*{x}}(t)\rangle\; \dd t
         = \int_{t_0}^{t_1} \dv{t} \frac{m}{2} \langle\dot{\vb*{x}}(t), \dot{\vb*{x}}(t)\rangle \; \dd t,
-      \end{align},
+      \end{align}
       leading to the definition of kinetic energy as $T = \frac{m}{2} \|\dot{\vb{x}}\|^2$.
     \end{remark}
 
@@ -2459,6 +2460,83 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       to prove the \emph{Kepler's second law}: the area swept by the position vector of a point particle in a central potential in the time interval $[t, t+\delta t]$ does not depend on $t$. Which is a rephrasing of the better known: a line segment joining a planet and the Sun sweeps out equal areas during equal intervals of time.\\
       \textit{Hint: how do you compute the area of the sector?}
     \end{exercise}
+
+    \begin{remark}
+      Kepler's second law is one of the oldest conservation laws in mechanics, it is stated as the first Proposition in Newton's \emph{Principia} \cite[Book I, Prop.~I]{book:newton} which proves it with an interesting geometric argument.
+
+      To begin with, he assumes that the centre of force $S$ acting on the system is at the origin and divides time into equal intervals. Then he imagines then that in each time-interval the celestial body (i.e. the point particle) moves with constant velocity along a straight segment, receiving at the end of it an instantaneous impulse directed towards $S$.
+
+      Say that in the first interval the body moves from $A$ to $B$, see Figure~\ref{fig:newton-areas}.
+      Without the impulse at $B$, the body would, by the first law, continue from $B$ to a point $c$ on the line $AB$ with $|Bc| = |AB|$: the triangles $SAB$ and $SBc$ have equal bases, lying on the same line, and a common vertex $S$. That is, they also have the same height and thus the same area.
+
+      The impulse at $B$ adds a displacement parallel to $SB$, deflecting the body to reach instead a point $C$ with $Cc$ parallel to $SB$: the triangles $SBc$ and $SBC$ have the common base $SB$ and the same height, hence, again, the same area.
+
+      Iterating the argument, the triangles $SAB, SBC, SCD, \ldots$ all have the same area and lie in the same plane.
+
+      Newton then lets the number of triangles go to infinity and their width go to zero: by the method of ``first and last ratios'' developed in Section I of the \emph{Principia} \cite[Book I, Lemma~III, Cor.~4]{book:newton}, the polygon becomes ultimately a curve, along which the swept areas remain proportional to the times.
+      \medskip
+
+      Notice that the argument only relies on the \emph{direction} of the impulses, and not their magnitude, making it in fact more general than what we saw in the previous exercise.
+      To see what I mean, consider a force field of the form $\vb*{F}(\vb*{x}) = f(\vb*{x})\,\vb*{x}$, where $f:\mathbb{R}^3\setminus\{\vb*{0}\}\to\mathbb{R}$ is an arbitrary smooth function: the force is always directed along the line joining the particle to the origin, but its magnitude may depend also on the direction of $\vb*{x}$.
+      Along the solutions of $m\ddot{\vb*{x}} = \vb*{F}(\vb*{x})$, the angular momentum $\vb*{M} = \vb*{x}\wedge m\dot{\vb*{x}}$ satisfies
+      \begin{equation}
+        \dv{t} \vb*{M} = \dot{\vb*{x}} \wedge m\dot{\vb*{x}} + \vb*{x} \wedge m\ddot{\vb*{x}} = f(\vb*{x})\, \vb*{x} \wedge \vb*{x} = 0,
+      \end{equation}
+      and Kepler's second law follows as in the exercise above.
+      However, notice that $\curl \vb*{F} = \nabla f \wedge \vb*{x}$ vanishes identically if and only if $\nabla f$ is everywhere parallel to $\vb*{x}$, i.e., if and only if $f$ is constant on the spheres $\|\vb*{x}\| = r$, which is to say that $f$ depends on $\|\vb*{x}\|$ alone.
+      When this is not the case, the force is not conservative, the motion is not described by a lagrangian of the form~\eqref{eq:mechlag}, and Noether theorem, as stated above, does not apply.
+      As it turns out, in those cases the conservation of angular momentum is not the result of a symmetry of the system but a consequence of the vanishing of $\vb*{x}\wedge\vb*{F}$.
+    \end{remark}
+
+    \begin{figure}[ht]
+      \centering
+      \begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+        \coordinate (S) at (0,0);
+        \coordinate (A) at (4,-1.5);
+        \coordinate (B) at (4.2,0.8);
+        \coordinate (c) at (4.4,3.1);    % c = 2B - A
+        \coordinate (C) at (3.35,2.9);   % C = c + (S - B)/4
+        \coordinate (d) at (2.5,5);      % d = 2C - B
+        \coordinate (D) at (1.6625,4.275); % D = d + (S - C)/4
+        % swept triangles
+        \fill[blue!15] (S) -- (A) -- (B) -- cycle;
+        \fill[red!15] (S) -- (B) -- (C) -- cycle;
+        \fill[blue!15] (S) -- (C) -- (D) -- cycle;
+        % radii
+        \draw[gray] (S) -- (A) (S) -- (B) (S) -- (C) (S) -- (D);
+        % inertial continuations and triangle SBc
+        \draw[dashed] (B) -- (c) (C) -- (d);
+        \draw[dotted] (S) -- (c);
+        % displacements due to the impulses, parallel to SB and SC
+        \draw[dashed,->] (c) -- (C);
+        \draw[dashed,->] (d) -- (D);
+        % polygonal trajectory
+        \draw[thick] (A) -- (B) -- (C) -- (D);
+        % Heights to the lines AB and SB; the foot from c is beyond B.
+        \coordinate (HS) at ($(A)!(S)!(B)$);
+        \coordinate (Hc) at ($(S)!(c)!(B)$);
+        \coordinate (HC) at ($(S)!(C)!(B)$);
+        \draw[gray,dashed] (B) -- (Hc);
+        \draw[blue,thick] (S) -- (HS);
+        \draw[red,thick] (c) -- (Hc) (C) -- (HC);
+        \foreach \V/\H/\P/\heightcolor in {S/HS/A/blue,c/Hc/B/red,C/HC/S/red} {
+          \draw[\heightcolor] ($(\H)!3pt!(\P)$) -- ++($(\H)!3pt!(\V)-(\H)$)
+            -- ($(\H)!3pt!(\V)$);
+        }
+        \foreach \P in {A,B,C,D} \fill (\P) circle (1.2pt);
+        \foreach \P in {c,d} \filldraw[fill=white] (\P) circle (1.2pt);
+        \fill (S) circle (1.5pt);
+        \node[below left] at (S) {$S$};
+        \node[below right] at (A) {$A$};
+        \node[right] at (B) {$B$};
+        \node[above right] at (c) {$c$};
+        \node[below left] at (C) {$C$};
+        \node[above right] at (d) {$d$};
+        \node[left] at (D) {$D$};
+      \end{tikzpicture}
+      \caption{The first steps of Newton's proof of the area law. Without the impulse at $B$ the body would reach the point $c$. The impulse towards $S$ deflects it to $C$, with $Cc$ parallel to $SB$. The blue segment shows the height from $S$ to the line $AB$, and the red segments show the heights from $c$ and $C$ to the line $SB$. The triangles $SAB$, $SBc$, $SBC$ and $SCD$ all have the same area.}
+      \label{fig:newton-areas}
+    \end{figure}
 
     \begin{theorem}
       The equations of motion describing a point particle in a central potential can always be solved by quadrature.
