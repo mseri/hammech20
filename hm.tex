@@ -1653,24 +1653,24 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
 
     Let's make another example before entering into the gist of the matter.
 
-    \begin{example}[kinetic momentum]\label{ex:linearm}
+    \begin{example}[conjugate momentum]\label{ex:linearm}
       Consider a mechanical system with $n$ degrees of freedom described by the lagrangian $L=L(q,\dot q)$, $q=(q^1,\ldots,q^n)$.
       If there is $i$ such that $L$ does not depend on $q^i$, i.e.
-      \begin{eqnarray}
+      \begin{equation}
         \pdv{L}{q^i} = 0,
-      \end{eqnarray}
-      then the coordinate $q^i$ is said to be \emph{cyclic} and the kinetic momentum
-      \begin{eqnarray}
-        p_j := \frac{\partial L}{\partial\dot q^j}
-      \end{eqnarray}
+      \end{equation}
+      then the coordinate $q^i$ is said to be \emph{cyclic} and its conjugate momentum
+      \begin{equation}
+        p_i := \frac{\partial L}{\partial\dot q^i}
+      \end{equation}
       is a conserved quantity.
 
       This is easily verified by using Euler-Lagrange equations:
-      \begin{eqnarray}
-        \frac{\dd p_j}{\dd t} =
-        \dv{t} \left(\frac{\partial L}{\partial \dot q^j}\right)=
-        \frac{\partial L}{\partial q^j} = 0.
-      \end{eqnarray}
+      \begin{equation}
+        \frac{\dd p_i}{\dd t} =
+        \dv{t} \left(\frac{\partial L}{\partial \dot q^i}\right)=
+        \frac{\partial L}{\partial q^i} = 0.
+      \end{equation}
     \end{example}
 
     There is no apparent obstacle that prevents us to expect other conserved quantities. However, before being able to give a precise statement we need to introduce some preliminary concepts.
@@ -1712,7 +1712,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
     We are almost there.
     Before being able to introduce Noether theorem we need one last definition.
 
-    A one--parameter family of diffeomorphisms
+    A smooth one--parameter family of diffeomorphisms
     \begin{equation}
       \Phi_s : M \to M
     \end{equation}
@@ -1733,20 +1733,22 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
         q \mapsto \Phi_s(q) = q + s X(q) + O(s^2).
       \end{equation}
 
-      Moreover, the inverse relation also holds: \emph{given a smooth vector field $X(q)$, we can reconstruct a one--parameter group of diffeomorphisms} (at least for sufficiently small values of $s$) as follows.
+      Moreover, the inverse relation also holds locally: \emph{given a smooth vector field $X(q)$, we can reconstruct its local flow} as follows.
       Let $Q(s, q)$ be the solution of the initial value problem
       \begin{equation}\label{eq:NoetherCoords}
-        \frac{\dd Q}{\dd s} = X(q), \quad Q(0, q) = q.
+        \frac{\dd Q}{\dd s} = X(Q(s,q)), \quad Q(0, q) = q.
       \end{equation}
-      Assume that there exist $\epsilon >0$ such that for all $|s|<\epsilon$ the solution $Q(s,q)$ exists for every $q\in M$.
+      The interval of existence may depend on $q$. For the moment, assume that there exists $\epsilon >0$ such that for all $|s|<\epsilon$ the solution $Q(s,q)$ exists for every $q\in M$.
       Then, the map $\Phi_s:M\to M$ is defined for $|s|<\epsilon$ by
       \begin{equation}\label{eq:reconstructX}
         \Phi_s(q) := Q(s, q).
       \end{equation}
 
       \begin{exercise}
-        Show that $\Phi_s$ as defined in \eqref{eq:reconstructX} is a one--parameter group of diffeomorphisms on $M$ for $s,t \in(-\epsilon,\epsilon)$ such that $|s + t| < \epsilon$.
+        Show that the maps $\Phi_s$ defined in \eqref{eq:reconstructX} are diffeomorphisms of $M$, with $\Phi_0=\Id$ and inverse $\Phi_{-s}$, and that $\Phi_s\circ\Phi_t=\Phi_{s+t}$ whenever $s,t,s+t\in(-\epsilon,\epsilon)$.
       \end{exercise}
+
+      If the solutions exist for all $s\in\mathbb{R}$ and every $q\in M$, the vector field is called \emph{complete}, and its flow is a one--parameter group of diffeomorphisms on $M$.
 
       For a more thorough account of these topics, and to understand how this relates to the concept of infinitesimal generators of group actions, refer to \cite[Chapters 9 and 20]{book:lee} or \cite[Chapters 3 and 4]{lectures:aom:seri}.
     \end{remark}
@@ -1788,7 +1790,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       Which shows that \eqref{eq:ntref1} is $0$ and, thus, that $I$ is a first integral.
     \end{proof}
 
-    \begin{example}[kinetic momentum - reprise]\label{exa:kmom}
+    \begin{example}[conjugate momentum - reprise]\label{exa:kmom}
       Let's revisit Example~\ref{ex:linearm}.
       For a cyclic coordinate $q^i$, the lagrangian is invariant with respect to the one--parameter group of translations along the $q^i$ direction:
       \begin{equation}
@@ -2100,7 +2102,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       L = \frac m2 l^2 \left(\dot \theta^2 + \dot \phi^2 \sin^2\theta\right) + mgl \cos \theta.
     \end{equation}
 
-    We can immediately see that $\phi$ is a cyclic coordinate, as such the corresponding kinetic momentum
+    We can immediately see that $\phi$ is a cyclic coordinate, as such the corresponding conjugate momentum
     \begin{equation}\label{eq:spI}
       I = \frac{\partial L}{\partial \dot\phi} = m l^2 \dot\phi\sin^2 \theta
     \end{equation}
@@ -3174,7 +3176,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       \end{equation}
       From which we get
       \begin{equation}
-        \det D\mathcal{L} = (-1)^n \det\left(\frac{\partial^2 L}{\partial \dot q^i  \partial \dot q^j}\right) \neq 0.
+        \det D\mathcal{L} = \det\left(\frac{\partial^2 L}{\partial \dot q^i  \partial \dot q^j}\right) \neq 0.
       \end{equation}
     \end{proof}
 
@@ -5301,7 +5303,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       \end{equation}
       How are these equations related to each other? Do they ring any bell?
 
-      We can compute the generating function for $\Phi_t$ with a trick. Writing the change of coordinates in the form
+      We can compute the generating function for $\Phi_t$ with a trick. For $t\neq 0$, writing the change of coordinates in the form
       \begin{equation}
         p = \frac{q-Q}{t}-\frac12\alpha t, \quad
         P = \frac{q-Q}{t} + \frac 12\alpha t,
@@ -5321,7 +5323,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       \begin{align}
         K(q,Q,t) & = K(Q, P(q,Q,t), T(t))                                                          \\
                  & = H(q, p(q,Q,t)) + \frac{\partial S (q,Q,t)}{\partial t}                        \\
-                 & = \frac{(q-Q)^2}{2t^2} + \frac12 \alpha^2 t^2 - \frac12 \alpha (q-Q) + \alpha q \\
+                 & = \frac{(q-Q)^2}{2t^2} + \frac18 \alpha^2 t^2 - \frac12 \alpha (q-Q) + \alpha q \\
                  & \quad - \frac{(q-Q)^2}{2t^2} - \frac12 \alpha(q+Q) + f'(t)                      \\
                  & = \frac{1}{8}\alpha^2t^2 + f'(t).
       \end{align}
@@ -5365,9 +5367,9 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
     \end{proof}
 
     \begin{remark}\label{rmk:genfnhamflowct}
-      Choosing $(q,Q,t)$ as independent variables in the proof above one gets
+      Wherever we can choose $(q,Q,t)$ as independent variables in the proof above, one gets
       \begin{equation}
-        H(q, p(q,Q,t), t) = \frac{\partial S(q,Q,t)}{\partial t}.
+        H(q, p(q,Q,t), t) = -\frac{\partial S(q,Q,t)}{\partial t}.
       \end{equation}
     \end{remark}
 
@@ -5382,7 +5384,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       i = 1,\ldots,n,
     \end{equation}
     where $(a,b)\in\mathbb{R}^{n}\times\mathbb{R}^n$ are arbitrary constants related to the initial conditions $(q(0), p(0))$.
-    Then, if $S = S(q,P,t)$ denotes the generating function of $\Phi_t$, the condition $P_i=b_i$ and \eqref{eq:time-reparamqQt} imply that $S$ satisfies the \emph{Hamilton-Jacobi equation}:
+    Then, if $S = S(q,P,t)$ denotes the generating function of $\Phi_t$, the condition $P_i=b_i$ and \eqref{eq:time-reparamqPt} imply that $S$ satisfies the \emph{Hamilton-Jacobi equation}:
     \begin{equation}\label{eq:Hamilton-Jacobi}
       H\left(q, \frac{\partial S(q,b,t)}{\partial q}, t\right) + \frac{\partial S(q,b,t)}{\partial t} = 0.
     \end{equation}
@@ -6657,7 +6659,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       \begin{tcolorbox}
         Let $\alpha>0$, $\tau>0$ be two fixed positive numbers, we say that the frequency satisfy the $(\alpha,\tau)$ diophantine condition if
         \begin{equation}\label{eq:diophat}
-          \left|\sum_{i=1}^n k_i \omega_i \right| \geq \frac{\alpha}{|\vb* k|^\tau} \qquad \forall \vb* k=(k_1, \ldots, k_n)\in\mathbb{Z}^n,
+          \left|\sum_{i=1}^n k_i \omega_i \right| \geq \frac{\alpha}{|\vb* k|^\tau} \qquad \forall \vb* k=(k_1, \ldots, k_n)\in\mathbb{Z}^n\setminus\{0\},
         \end{equation}
         where $|\vb* k| = \sum_{i=1}^n |k_i|$.
         We denote $\Delta_\alpha^\tau\subset\mathbb{R}^n$ the set of vectors $\omega$ satisfying \eqref{eq:diophat}.
@@ -6759,7 +6761,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       KAM theorem guarantees the persistance of certain Liouville tori: the trajectories remain on the invariant tori for \emph{all} times. The result is, however, not so explicit in terms of which tori persist and for which weights of the perturbations, these particular issues are still active areas of research.
       Nekhoroshev took a slightly different point of view: forget about the persistence of the tori, can we give estimates on how long the trajectories of a perturbed integrable system remain close to the original invariant tori?
 
-      It turns out that the answer is yes, and the result is stronger than one may expect at first: \emph{all trajectories} remain close to the unperturbed invariant tori \empty{for exponentially long times}
+      It turns out that the answer is yes, and the result is stronger than one may expect at first: \emph{all trajectories} remain close to the unperturbed invariant tori \emph{for exponentially long times}
       \begin{equation}
         |t| < T(\epsilon) \sim e^{1/\epsilon}.
       \end{equation}
