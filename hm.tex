@@ -303,18 +303,18 @@ The book \cite{book:knauf} will be a good extra reference for the course. In add
   \end{example}
 
   \begin{example}[Idealized motion of the Earth around the Sun]\label{ex:Kepler0}
-    Let us approximate the Sun with a point particle of mass $M$ positioned at the origin $\vb*{0}\in\mathbb{R}^3$ of the Euclidean space.
+    Let us approximate the Sun with a point particle of mass $m_s$ positioned at the origin $\vb*{0}\in\mathbb{R}^3$ of the Euclidean space.
     In this model of the solar system, with the Sun fixed at the origin, we will describe the Earth by a point particle of mass $m$ whose position (and motion) is described by a vector $\vb*{x}\in\mathbb{R}^3$.
 
     Due to our choice of coordinates, the gravitational attraction of the Sun acts in the direction of $-\vb*{x}(t)$.
     \emph{Newton's law of universal gravitation} \index{Newton!universal gravitation} says that such a force is proportional to
     \begin{equation}
-      \frac{GmM}{\|\vb*{0}-\vb*{x}\|^2} = \frac{GmM}{\|\vb*{x}\|^2},
+      \frac{G m m_s}{\|\vb*{0}-\vb*{x}\|^2} = \frac{G m m_s}{\|\vb*{x}\|^2},
     \end{equation}
     where $G \sim 6.674 \cdot 10^{-11} \frac{m^3}{s^2\,kg}$ is called the \emphidx{gravitational constant}.
     Newton's second law \eqref{eq:newton}, then, leads to the equation of motion
     \begin{equation}\label{eq:keplerex}
-      m \ddot{\vb*{x}} = - \frac{GmM}{\|\vb*{x}\|^2} \frac{\vb*{x}}{\|\vb*{x}\|}.
+      m \ddot{\vb*{x}} = - \frac{G m m_s}{\|\vb*{x}\|^2} \frac{\vb*{x}}{\|\vb*{x}\|}.
     \end{equation}
     This is an autonomous second order ordinary differential equation on the configuration space $\mathbb{R}^3\setminus\big\{\vb*{0}\big\}$.
     Providing the initial conditions $\vb*{x}(0)=\vb*{x}_0$ and $\dot{\vb*{x}}(0)=\vb*{v}_0$, we can try to solve \eqref{eq:keplerex}, and you are welcome to try.
@@ -326,20 +326,21 @@ The book \cite{book:knauf} will be a good extra reference for the course. In add
 
     Consider the space $\big(\mathbb{R}^3\setminus\big\{\vb*{0}\big\}\big)\times\mathbb{R}^3$, and define there, for the moment without further justification or explanation, the total energy function
     \begin{equation}\label{eq:energyKepler}
-      E(\vb*{x},\vb*{v}) = \frac{1}{2}m\|\vb*{v}\|^2 - \frac{GmM}{\|\vb*{x}\|},
+      E(\vb*{x},\vb*{v}) = \frac{1}{2}m\|\vb*{v}\|^2 - \frac{G m m_s}{\|\vb*{x}\|},
     \end{equation}
     the angular momentum
     \begin{equation}
-      L(\vb*{x},\vb*{v}) = m \vb*{v} \times \vb*{x},
+      L(\vb*{x},\vb*{v}) = m \vb*{x} \times \vb*{v},
     \end{equation}
     and the Laplace-Runge-Lenz vector
     \begin{equation}
-      A(\vb*{x},\vb*{v}) = m \vb*{v} \times L(\vb*{x}, \vb*{v}) + \frac{G m^2 M^2}{m+M} \frac{\vb*{x}}{\|\vb*{x}\|}.
+      A(\vb*{x},\vb*{v}) = m \vb*{v} \times L(\vb*{x}, \vb*{v}) - G m_s m^2 \frac{\vb*{x}}{\|\vb*{x}\|}.
     \end{equation}
     Along the solutions $\vb*{x}(t)$ of \eqref{eq:keplerex}, let us define $E(t) := E(\vb*{x}(t),\dot{\vb*{x}}(t))$ and, similarly, $L(t)$ and $A(t)$.
 
-    In due time we will show that, $L(t) = L(0) \neq 0$ for all times, and also $E(t) = E(0)$ and $A(t) = A(0)$ are constant for all times.
-    Furthermore, any solution that lives on the subspace defined by
+    In due time we will show that $L(t) = L(0)$, $E(t) = E(0)$ and $A(t) = A(0)$ throughout the interval of existence of the solution.
+    If $L(0)\neq 0$, the motion stays in the plane through the origin perpendicular to $L(0)$ and never reaches the collision point $\vb*{x}=\vb*{0}$.
+    The solution lives on the common level set
     \begin{align}
         \big\{
        (\vb*{x}, \vb*{v})\in \big(\mathbb{R}^3\setminus\big\{\vb*{0}\big\}\big)\times\mathbb{R}^3 \;\mid\;
@@ -348,7 +349,7 @@ The book \cite{book:knauf} will be a good extra reference for the course. In add
        A(\vb*{x},\vb*{v}) = A(\vb*{x}_0, \vb*{v}_0)
      \big\},
     \end{align}
-    must be a conic of the following type
+    and, when $L(0)\neq 0$, its orbit in configuration space lies on a conic of the following type
     \begin{equation}
       \begin{split}
         \mbox{ellipse} \quad \mbox{if} \quad E(t) = E(0) < 0, \\
@@ -356,6 +357,9 @@ The book \cite{book:knauf} will be a good extra reference for the course. In add
         \mbox{hyperbola} \quad \mbox{if} \quad E(t) = E(0) > 0.
       \end{split}
     \end{equation}
+
+    Here, of course, a circle counts as an ellipse.
+    If instead $L(0)=0$, the motion is radial: the Earth moves along a fixed line through the Sun and may well crash into it, ending the solution. The conic classification above does not apply to this case.
 
     This is an example of a central force field, and is one of the most prominent and most important examples in this course.
     The impatient reader can find in \cite[Ch. 1]{book:knauf} a nice and compact derivation of Kepler's laws and the invariants above from \eqref{eq:keplerex}.
@@ -832,11 +836,11 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       \end{equation}
       where $G$ is the gravitational constant.
 
-      To study the \emph{approximate} description of the motion of a planet of mass $m$ around the Sun, which has mass $M \gg m$, one can assume the effects of the planet on the Sun to be negligible and ignore the interaction with the other planets.
+      To study the \emph{approximate} description of the motion of a planet of mass $m$ around the Sun, which has mass $m_s \gg m$, one can assume the effects of the planet on the Sun to be negligible and ignore the interaction with the other planets.
 
       In such a case, the motion of the planet is described by the lagrangian of a point particle with a Newtonian gravitational potential
       \begin{equation}
-        L = \frac{m\|\dot{\vb*{x}}\|^2}{2} + \frac{G M m}{\|\vb*{x}\|},
+        L = \frac{m\|\dot{\vb*{x}}\|^2}{2} + \frac{G m_s m}{\|\vb*{x}\|},
       \end{equation}
       whose equation of motion should remind you of \eqref{eq:keplerex} from Example~\ref{ex:Kepler0}.
     \end{example}
@@ -2417,7 +2421,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
         m_1 \ddot{\vb*{x}}_1 = -\frac{\partial U}{\partial \vb*{x}_1}, \qquad m_2 \ddot{\vb*{x}}_2 = -\frac{\partial U}{\partial \vb*{x}_2},
       \end{equation}
       into the single equation
-      \begin{equation}
+      \begin{equation}\label{eq:reducedmass}
         m \ddot{\vb*{x}} = -\nabla U(\|\vb*{x}\|), \quad m = \frac{m_1m_2}{m_1+m_2}.
       \end{equation}
       These are the equations of motion of a point particle in a \emph{central} potential $U(\|\vb*{x}\|)$, i.e., with lagrangian
@@ -2445,10 +2449,11 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
     \end{theorem}
     \begin{proof}
       By construction, the constant vector $\vb*{M}$ is orthogonal to $\vb*{x}$ and $\vb*{p} = m \dot{\vb*{x}}$.
-      Therefore, the point moves in the plane
+      If $\vb*{M}\neq 0$, the point therefore moves in the plane
       \begin{equation}\label{eq:planarCP}
-        \left\{\mathbf{y} \;\mid\; \langle M, \mathbf{y}\rangle = \mathrm{const} \right\}.
+        \left\{\mathbf{y} \;\mid\; \langle \vb*{M}, \mathbf{y}\rangle = 0 \right\}.
       \end{equation}
+      If $\vb*{M}=0$, the velocity is parallel to the position vector, so the motion stays on a fixed line through the origin, as long as it avoids the origin. Any plane containing that line will do.
     \end{proof}
 
     Introducing polar coordinates $(r,\phi)$ in the plane \eqref{eq:planarCP}, our lagrangian transforms to
@@ -2562,11 +2567,11 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       \end{equation}
       Therefore,
       \begin{equation}
-        \dot r = \sqrt{\frac2m(E-U(r)) - \frac{M^2}{m^2 r^2}},
+        \dot r = \pm\sqrt{\frac2m(E-U(r)) - \frac{M^2}{m^2 r^2}},
       \end{equation}
-      which means
+      where the sign distinguishes outward and inward motion. On each interval where $r$ is strictly monotone, this means
       \begin{equation}\label{eq:timedep}
-        \dd t = \frac{\dd r}{\sqrt{\frac2m(E-U(r)) - \frac{M^2}{m^2 r^2}}}.
+        \dd t = \pm\frac{\dd r}{\sqrt{\frac2m(E-U(r)) - \frac{M^2}{m^2 r^2}}}.
       \end{equation}
       At the same time, \eqref{eq:cyclicphi}, implies that
       \begin{equation}
@@ -2575,7 +2580,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       and, therefore, we can determine $\phi(r)$ from
       \begin{equation}\label{eq:deltaphi}
         \phi(r) - \phi_0 =
-        \int_{r_0}^r \frac{\frac{M}{\rho^2}}{\sqrt{2m(E-U(\rho)) - \frac{M^2}{\rho^2}}}\;\dd \rho.
+        \pm\int_{r_0}^r \frac{\frac{M}{\rho^2}}{\sqrt{2m(E-U(\rho)) - \frac{M^2}{\rho^2}}}\;\dd \rho.
       \end{equation}
     \end{proof}
 
@@ -2613,12 +2618,14 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
 
     \subsection{Kepler's problem}
 
-    Let's go back to Example~\ref{ex:kepler2}, and replace $U$ with the Newtonian gravitational potential $k/\|\vb*{x}\|$ (see Examples~\ref{ex:Kepler0} and \ref{ex:kepler1}).
+    Let's go back to Example~\ref{ex:kepler2}, and replace $U$ with the Newtonian gravitational potential $-k/\|\vb*{x}\|$ (see Examples~\ref{ex:Kepler0} and \ref{ex:kepler1}).
     The effective potential \eqref{eq:effpotcp}, in this case is
     \begin{align}
-      U_{\mathrm{eff}} (r) = -\frac kr + \frac {M^2}{2 m r^2}, \quad & k = G \frac{m_1^2 m_2^2}{m_1+m_2} > 0,      \\
-                                                                     & m = \frac{m_1m_2}{m_1+m_2}, \quad M := M_z.
+      U_{\mathrm{eff}} (r) = -\frac kr + \frac {M^2}{2 m r^2}, \quad & k = G m_1 m_2 > 0,      \\
+                                                                     & m = \frac{m_1m_2}{m_1+m_2}, \quad M := M_z,
     \end{align}
+    where $m$ is the reduced mass from \eqref{eq:reducedmass}.
+    For convenience, from now on we will consider only the nonradial motion and orient the polar angle so that $M>0$.
     It's an exercise in calculus now, to see what this potential looks like.
     The effective potential has a vertical asymptote at $r=0$, where it blows up to $+\infty$,
     and the horizontal asymptote $y=0$ for $r\to+\infty$.
@@ -2663,25 +2670,25 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
     \end{figure}
     In terms of phase portrait, this means that the motion is bounded if and only if
     \begin{equation}
-      - \frac{k^2 m}{2 M^2} < E < 0,
+      - \frac{k^2 m}{2 M^2} \leq E < 0,
     \end{equation}
-    and it is unbounded for $E \geq 0$.
+    and it is unbounded for $E \geq 0$. At the minimum energy the orbit is circular, with $r=M^2/(km)$.
 
-    The shape of the trajectory is then given by \eqref{eq:deltaphi}, which is explicitly solvable in this case:
+    For a noncircular orbit, the shape of the trajectory is given by \eqref{eq:deltaphi}, which is explicitly solvable on each monotone radial branch:
     \begin{equation}
-      \phi = \arccos\left(\frac{\frac{M}{r}-\frac{km}{M}}{\sqrt{2mE + \frac{k^2m^2}{M^2}}}\right) + C,
+      \phi = \pm\arccos\left(\frac{\frac{M}{r}-\frac{km}{M}}{\sqrt{2mE + \frac{k^2m^2}{M^2}}}\right) + C,
     \end{equation}
-    where the constant depends on the initial conditions.
+    where the sign distinguishes outward and inward motion, and the constant depends on the initial conditions.
     Choosing $C=0$, we can rewrite the equation of the trajectory as
     \begin{equation}\label{eq:KeplerConic}
       r = \frac{p}{1+e\,\cos\phi}, \qquad p:=\frac{M^2}{km}, \quad e:=\sqrt{1+\frac{2EM^2}{k^2 m}},
     \end{equation}
-    which is the equation of a conic section with a focus at the origin, focal parameter $p$ and eccentricity $e$, in agreement with \emph{Kepler's first law}.
-    Choosing $C=0$, means that we have chosen the angle $\phi$ such that $\phi=0$ corresponds to the \emph{perihelion} of the trajectory, i.e., the closest point to the focus.
+    which is the equation of a conic section with a focus at the origin, focal parameter $p$ and eccentricity $e$, in agreement with \emph{Kepler's first law}. This also covers the circular orbit, with $e=0$, where the choice of the angle origin is arbitrary.
+    For a noncircular orbit, choosing $C=0$ means that we have chosen the angle $\phi$ such that $\phi=0$ corresponds to the \emph{perihelion} of the trajectory, i.e., the closest point to the focus.
     \medskip
 
     We can now confirm the last claim in Example~\ref{ex:Kepler0}.
-    Indeed, with some knowledge about conic sections one can conclude that \eqref{eq:KeplerConic} is an ellipse for $E<0$, when $0<e<1$. The semiaxes of the ellipse are then given by
+    Indeed, with some knowledge about conic sections one can conclude that \eqref{eq:KeplerConic} is an ellipse for $E<0$, when $0\leq e<1$. The semiaxes of the ellipse are then given by
     \begin{equation}
       a = \frac{p}{1-e^2}, \quad b = \frac{p}{\sqrt{1-e^2}}.
     \end{equation}
@@ -2802,7 +2809,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
     \begin{exercise}
       Show that the components of the Laplace-Runge-Lenz vector
       \begin{equation}
-        \vb*{L} := \dot{\vb*{x}}\wedge \vb*{M} - k \frac{\vb*{x}}{\|\vb*{x}\|}
+        \vb*{A} := m\dot{\vb*{x}}\wedge \vb*{M} - mk \frac{\vb*{x}}{\|\vb*{x}\|}
       \end{equation}
       are first integrals for the Kepler problem.
     \end{exercise}
@@ -6133,7 +6140,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
 
       \begin{example}[Kepler problem -- elliptic motion]
         Let's consider once again the Kepler problem for negative energies and, therefore, elliptic motions.
-        For conciseness, we assume that the system is already reduced to the planar system. In this case, the invariant tori are two dimensional:
+        For conciseness, we assume that the system is already reduced to the planar system, with $M>0$ and $0<e<1$. For the specific case of a circular orbit, the radius stays constant and $p_r = 0$, so the loop in the $(r,p_r)$-plane shrinks to a point and we are left only with the angular circle. In the other cases, the invariant tori are two dimensional:
         \begin{align}
      & p_\phi = m r^2 \dot \phi = M                                       \\
      & \frac{p_r^2}{2 m} + \frac{p_\phi^2}{2 m r^2} - \frac{k}{r} = E <0,
@@ -6172,7 +6179,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
         \end{equation}
         We can derive the following identities,
         \begin{equation}
-          |E| = \frac{k}{2a}, \quad e^2 = 1 - \left(\frac{I_\phi}{ I_\phi + I_r}\right),
+          |E| = \frac{k}{2a}, \quad e^2 = 1 - \left(\frac{I_\phi}{ I_\phi + I_r}\right)^2,
         \end{equation}
         which imply
         \begin{equation}
