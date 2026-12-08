@@ -1879,21 +1879,21 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
         = \frac{\sum_{k=1}^N m_k \dot{\vb*{x}}_k}{\sum_{k=1}^N m_k},
       \end{equation}
       can be thought of as the total speed of the mechanical system.
-      A rewriting of the formula above gives\footnote{Beware, here (and a few other times below) $M$ denotes a constant, to not be confused with the base manifold. What is what should be inferrable from the constants.}
+      A rewriting of the formula above gives
       \begin{equation}
-        \vb*{P} = M \vb*{v_T}, \quad M:= \sum_{k=1}^N m_k.
+        \vb*{P} = m_T \vb*{v_T}, \quad m_T := \sum_{k=1}^N m_k.
       \end{equation}
       In other words, the total momentum of the system is equal to the product of the total mass and the total speed of the system.
       In view of this, we could reinterpret the total speed of the system, seen as a whole, as the speed of a virtual point particle with position
       \begin{equation}
-        \vb*{X} = \frac{\sum_{k=1}^N m_k \vb*{x}_k}{M}.
+        \vb*{X} = \frac{\sum_{k=1}^N m_k \vb*{x}_k}{m_T}.
       \end{equation}
       This special point is called \emph{barycenter} of the system.
       \medskip
 
       Calling \emph{internal energy $E_i$} of a system its total energy in the co-moving frame, the energy of the system with respect to another inertial reference frame is given by
       \begin{equation}
-        E = E_i + \frac{M |\vb*{v_T}|^2}{2}, \quad M= \sum_{k=1}^N m_k.
+        E = E_i + \frac{m_T |\vb*{v_T}|^2}{2}, \quad m_T = \sum_{k=1}^N m_k.
       \end{equation}
     \end{example}
 
@@ -2330,12 +2330,12 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
     \subsection{The linear triatomic molecule}\label{sec:triatomic}
 
     Let's consider the example of a linear triatomic molecule (e.g., carbon dioxide $CO_2$).
-    This consists of a central atom of mass $M$ flanked symmetrically by two identical atoms of mass $m$.
+    This consists of a central atom of mass $m_a$ flanked symmetrically by two identical atoms of mass $m$.
     For simplicity, let's assume that the atoms are aligned and the motion of each atom happens only in the direction parallel to the molecule.
 
     If $x_i$, $i=1,2,3$, denote the displacement of the atoms in the molecule, the lagrangian for such object takes the form,
     \begin{equation}
-      L = \frac{m\dot x_1^2}2 + \frac{M\dot x_2^2}2 + \frac{m\dot x_3^2}2
+      L = \frac{m\dot x_1^2}2 + \frac{m_a\dot x_2^2}2 + \frac{m\dot x_3^2}2
       - V(x_1 - x_2) - V(x_2 - x_3).
     \end{equation}
     The function $V$ is, in general, a complicated interatomic potential, however this will not matter for us, as we are interested here in the oscillations around the equilibrium.
@@ -2346,13 +2346,13 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
     \end{equation}
     The first term is a constant and can be ignored, while the second term -- being $r_*$ an equilibrium -- vanishes. Calling $k = \frac{\partial^2 V}{\partial r^2}\big|_{r=r_*}$ and $q_i = x_i - x_i^*$, we end up with the lagrangian
     \begin{equation}
-      L  = \frac{m \dot q_1}{2} + \frac{M \dot q_2}{2} + \frac{m\dot q_3^2}2 - \frac k2 \left((q_1 - q_2)^2 + (q_2 - q_3)^2\right),
+      L  = \frac{m \dot q_1^2}{2} + \frac{m_a \dot q_2^2}{2} + \frac{m\dot q_3^2}2 - \frac k2 \left((q_1 - q_2)^2 + (q_2 - q_3)^2\right),
     \end{equation}
     where as usual we omitted the higher order corrections.
 
     Recalling our notation, we are left with
     \begin{equation}
-      g = \begin{pmatrix}m&0&0\\0&M&0\\0&0&m\end{pmatrix},
+      g = \begin{pmatrix}m&0&0\\0&m_a&0\\0&0&m\end{pmatrix},
       \quad
       h = k\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}.
     \end{equation}
@@ -2360,7 +2360,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
     \begin{itemize}
       \item $\lambda_1 = 0$, $\vb*{\xi}_1 = (1,1,1)^T$: this is not an oscillation, instead it corresponds to a translation of the molecule.
       \item $\lambda_2 = \frac km$, $\vb*{\xi}_2 = (1,0,-1)^T$: the external atoms oscillate out of phase with frequency $\omega_2 = \sqrt{\frac km}$, while the central one remains stationary.
-      \item $\lambda_3 = \frac km \left(1+2 \frac mM\right)$, $\vb*{\xi}_3 = \left(1,-2\frac mM,1\right)^T$. This oscillation is more involved: the external atoms oscillate in the same direction, while the central atom moves in the opposite direction.
+      \item $\lambda_3 = \frac km \left(1+2 \frac{m}{m_a}\right)$, $\vb*{\xi}_3 = \left(1,-2\frac{m}{m_a},1\right)^T$. This oscillation is more involved: the external atoms oscillate in the same direction, while the central atom moves in the opposite direction.
     \end{itemize}
     The corresponding small oscillations are given, in general, as the linear combinations of the normal modes above:
     \begin{equation}
@@ -2556,7 +2556,7 @@ This principle, introduced by Hamilton in 1834, suggests that a mechanical syste
       The equations of motion describing a point particle in a central potential can always be solved by quadrature.
     \end{theorem}
     \begin{proof}
-      It follows from the conservation of \eqref{eq:cyclicphi},
+      It follows from the conservation of \eqref{eq:cyclicphi},\footnote{Beware, here (and a few other times below) $M$ denotes a constant, to not be confused with the base manifold. What is what should be inferrable from the constants.}
       \begin{equation}\label{eq:cyclicphi1}
         m r^2 \dot \phi = M = \mathrm{const},
       \end{equation}
